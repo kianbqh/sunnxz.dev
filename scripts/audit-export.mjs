@@ -1,0 +1,186 @@
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const out = path.join(root, "out");
+
+async function read(relativePath) {
+  return readFile(path.join(out, relativePath), "utf8");
+}
+
+async function walk(directory, base = directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = await Promise.all(
+    entries.map(async (entry) => {
+      const absolute = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        return walk(absolute, base);
+      }
+      return path.relative(base, absolute).replaceAll("\\", "/");
+    }),
+  );
+  return files.flat();
+}
+
+async function readPagePayload(htmlPath, extraFiles = []) {
+  const html = await read(htmlPath);
+  const scripts = [...html.matchAll(/<script[^>]+src="([^"]+\.js[^"]*)"/gu)]
+    .map((match) => match[1].split("?")[0].replace(/^\//u, ""));
+  const contentPayloads = await Promise.all(extraFiles.map((file) => read(file)));
+  const scriptPayloads = await Promise.all(
+    [...new Set(scripts)].map((file) => read(file)),
+  );
+  const contentPayload = [html, ...contentPayloads].join("\n");
+  return {
+    html,
+    contentPayload,
+    payload: [contentPayload, ...scriptPayloads].join("\n"),
+  };
+}
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message);
+  }
+}
+
+const zh = await readPagePayload("index.html", [
+  "index.txt",
+  "__next._full.txt",
+]);
+const en = await readPagePayload("en/index.html", ["en/index.txt"]);
+const zhPayload = zh.payload;
+const enPayload = en.payload;
+const routePayload = `${zh.contentPayload}\n${en.contentPayload}`;
+
+assert(!zhPayload.includes("Qihan Bao"), "Chinese export contains the English name");
+assert(
+  zhPayload.includes('<html lang="zh-CN"'),
+  "Chinese export has the wrong html lang",
+);
+assert(
+  enPayload.includes('<html lang="en"'),
+  "English export has the wrong html lang",
+);
+assert(enPayload.includes("Qihan Bao"), "English export is missing the name");
+assert(
+  zh.html.includes('hrefLang="x-default"'),
+  "Chinese export is missing x-default",
+);
+assert(
+  zh.html.includes('rel="canonical" href="https://www.sunnxz.dev/"'),
+  "Chinese export has the wrong canonical URL",
+);
+assert(
+  en.html.includes('rel="canonical" href="https://www.sunnxz.dev/en/"'),
+  "English export is missing its canonical URL",
+);
+for (const page of [zh.html, en.html]) {
+  for (const locale of ["zh-CN", "en", "x-default"]) {
+    assert(
+      page.includes(`hrefLang="${locale}"`),
+      `Export is missing ${locale} hreflang`,
+    );
+  }
+}
+assert(
+  zh.html.includes('property="og:title"') &&
+    zh.html.includes('content="包启涵'),
+  "Chinese export is missing localized Open Graph metadata",
+);
+assert(
+  en.html.includes('property="og:title"') &&
+    en.html.includes('content="Qihan Bao'),
+  "English export is missing localized Open Graph metadata",
+);
+assert(
+  zh.html.includes('"@type":"Person"') &&
+    zh.html.includes('"name":"包启涵"'),
+  "Chinese export is missing localized Person JSON-LD",
+);
+assert(
+  en.html.includes('"@type":"Person"') &&
+    en.html.includes('"name":"Qihan Bao"'),
+  "English export is missing localized Person JSON-LD",
+);
+
+const forbidden = [
+  /[\u2013\u2014]/u,
+  /\brefused\b/iu,
+  /\bgap\b/iu,
+  /production-ready/iu,
+  /Qihan_Bao_经历事实库/u,
+  /(?:C|G):\\/u,
+  /tel:/iu,
+  /(?:^|\D)1[3-9]\d{9}(?:\D|$)/u,
+];
+
+for (const pattern of forbidden) {
+  assert(!pattern.test(routePayload), `Export matched forbidden pattern: ${pattern}`);
+}
+
+const exportFiles = await walk(out);
+for (const expected of [
+  "_headers",
+  "robots.txt",
+  "sitemap.xml",
+  "images/hero-system-desktop.webp",
+  "images/hero-system-mobile.webp",
+  "images/research-system.webp",
+  "images/starfall-circuit.webp",
+  "images/starfall-gameplay.webp",
+  "images/og-system.jpg",
+]) {
+  assert(exportFiles.includes(expected), `Export is missing ${expected}`);
+}
+
+assert(
+  !exportFiles.some((file) => file.includes("Qihan_Bao_经历事实库")),
+  "Private fact library was copied into the export",
+);
+
+const textExtensions = new Set([".css", ".html", ".js", ".json", ".txt", ".xml"]);
+const textFiles = exportFiles.filter(
+  (file) => textExtensions.has(path.extname(file)) || file === "_headers",
+);
+const exportText = (
+  await Promise.all(textFiles.map((file) => read(file)))
+).join("\n");
+assert(
+  !/Qihan_Bao_经历事实库|(?:C|G):[\\/]/iu.test(exportText),
+  "Export contains a private filename or local path",
+);
+
+const robots = await read("robots.txt");
+assert(robots.includes("User-agent: *"), "robots.txt has no user-agent rule");
+assert(robots.includes("Allow: /"), "robots.txt does not allow the site");
+assert(
+  robots.includes("Sitemap: https://www.sunnxz.dev/sitemap.xml"),
+  "robots.txt has the wrong sitemap URL",
+);
+
+const sitemap = await read("sitemap.xml");
+for (const required of [
+  "https://www.sunnxz.dev/",
+  "https://www.sunnxz.dev/en/",
+  'hreflang="zh-CN"',
+  'hreflang="en"',
+  'hreflang="x-default"',
+]) {
+  assert(sitemap.includes(required), `sitemap.xml is missing ${required}`);
+}
+
+const headers = await read("_headers");
+for (const required of [
+  "Content-Security-Policy:",
+  "Cross-Origin-Opener-Policy: same-origin",
+  "Permissions-Policy:",
+  "Strict-Transport-Security:",
+  "X-Content-Type-Options: nosniff",
+  "X-Frame-Options: DENY",
+]) {
+  assert(headers.includes(required), `_headers is missing ${required}`);
+}
+
+console.log("Static export audit passed.");

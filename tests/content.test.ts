@@ -1,0 +1,76 @@
+import { readFile } from "node:fs/promises";
+
+import { describe, expect, it } from "vitest";
+
+import { siteEn } from "../src/content/site.en";
+import { siteZh } from "../src/content/site.zh";
+import { projectIds, sectionIds } from "../src/content/types";
+
+const forbiddenDashes = /[\u2013\u2014]/u;
+const sensitiveTerms = [
+  "refused",
+  "production-ready",
+  "Qihan_Bao_经历事实库",
+  "tel:",
+  "C:\\Users\\",
+  "G:\\",
+];
+
+describe("localized content contracts", () => {
+  it("keeps the Chinese source free of the English name", async () => {
+    const source = await readFile("src/content/site.zh.ts", "utf8");
+    expect(source).not.toContain("Qihan Bao");
+    expect(siteZh.identity.name).toBe("包启涵");
+  });
+
+  it("keeps only the language-entry Chinese text on the English page", () => {
+    const serialized = JSON.stringify(siteEn);
+    const chineseRuns = serialized.match(/[\u3400-\u9fff]+/gu) ?? [];
+    expect([...new Set(chineseRuns)]).toEqual(["中文"]);
+  });
+
+  it("keeps stable sections across locales", () => {
+    const zhSections = [
+      siteZh.work.id,
+      siteZh.research.id,
+      siteZh.journey.id,
+      siteZh.now.id,
+      siteZh.contact.id,
+    ];
+    const enSections = [
+      siteEn.work.id,
+      siteEn.research.id,
+      siteEn.journey.id,
+      siteEn.now.id,
+      siteEn.contact.id,
+    ];
+
+    expect(zhSections).toEqual(sectionIds);
+    expect(enSections).toEqual(sectionIds);
+  });
+
+  it("keeps project ids and evidence links aligned", () => {
+    const zhProjects = siteZh.work.projects.map(({ id, links }) => ({
+      id,
+      links: links.map((link) => link.href),
+    }));
+    const enProjects = siteEn.work.projects.map(({ id, links }) => ({
+      id,
+      links: links.map((link) => link.href),
+    }));
+
+    expect(zhProjects.map((project) => project.id)).toEqual(projectIds);
+    expect(enProjects).toEqual(zhProjects);
+  });
+
+  it("contains no forbidden punctuation or sensitive terms", () => {
+    const serialized = `${JSON.stringify(siteZh)}\n${JSON.stringify(siteEn)}`;
+    expect(serialized).not.toMatch(forbiddenDashes);
+
+    for (const term of sensitiveTerms) {
+      expect(serialized.toLowerCase()).not.toContain(term.toLowerCase());
+    }
+
+    expect(serialized).not.toMatch(/(?:^|\D)1[3-9]\d{9}(?:\D|$)/u);
+  });
+});

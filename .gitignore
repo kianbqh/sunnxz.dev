@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+output/
+*.tsbuildinfo
+.eslintcache
+.DS_Store
+Thumbs.db
+.env*
+!.env.example
+
+# Private source-of-truth file. Never commit or ship it.
+Qihan_Bao_经历事实库.md
