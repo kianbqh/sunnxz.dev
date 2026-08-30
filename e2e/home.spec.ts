@@ -106,13 +106,16 @@ for (const path of ["/", "/en/"]) {
     page,
   }) => {
     await page.goto(`${path}#research`);
+
     await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(900);
+      .poll(async () => {
+        const targetBox = await page.locator("#research").boundingBox();
+        return targetBox?.y ?? 999;
+      })
+      .toBeLessThanOrEqual(105);
 
     const targetBox = await page.locator("#research").boundingBox();
     expect(targetBox?.y ?? -1).toBeGreaterThanOrEqual(55);
-    expect(targetBox?.y ?? 999).toBeLessThanOrEqual(105);
   });
 }
 
