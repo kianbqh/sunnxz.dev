@@ -15,12 +15,13 @@ import type {
 
 import { LanguageSwitch } from "./LanguageSwitch";
 import { PageMotion } from "./PageMotion";
+import { ParticleFlow } from "./ParticleFlow";
 
 function Header({ content }: { content: SiteContent }) {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <a className="wordmark" href="#top" aria-label={content.identity.name}>
+        <a className="wordmark" href="#top" aria-label={content.ui.homeLabel}>
           {content.identity.name}
         </a>
 
@@ -60,10 +61,8 @@ function HeroVisual({ content }: { content: SiteContent }) {
           height="1000"
           decoding="sync"
         />
+        <ParticleFlow variant="hero" />
       </picture>
-      <figcaption className="media-caption">
-        {content.ui.conceptCaption}
-      </figcaption>
     </figure>
   );
 }
@@ -131,7 +130,7 @@ function Hero({ content }: { content: SiteContent }) {
       <div className="shell hero-grid">
         <div className="hero-copy" data-hero-inner>
           <p className="hero-identity" data-hero-identity>
-            <strong>{content.identity.name}</strong>
+            <strong className="signature-name">{content.identity.name}</strong>
             <span aria-hidden="true">/</span>
             <span>{content.identity.role}</span>
           </p>
@@ -176,6 +175,7 @@ function FlagshipWork({ content }: { content: SiteContent }) {
           decoding="async"
           fetchPriority="low"
         />
+        <ParticleFlow variant="flagship" />
       </div>
       <div className="flagship-shade" aria-hidden="true" />
       <div className="shell flagship-layout" data-flagship-copy>
@@ -206,9 +206,6 @@ function FlagshipWork({ content }: { content: SiteContent }) {
               className="action-link action-link-strong"
             />
           </div>
-          <p className="media-caption flagship-caption">
-            {content.ui.conceptCaption}
-          </p>
         </div>
       </div>
     </section>
@@ -282,9 +279,7 @@ function Research({ content }: { content: SiteContent }) {
               height={1024}
               sizes="(max-width: 767px) 100vw, 58vw"
             />
-            <figcaption className="media-caption">
-              {content.ui.conceptCaption}
-            </figcaption>
+            <ParticleFlow variant="research" />
           </figure>
         </div>
 

@@ -17,10 +17,19 @@ const sensitiveTerms = [
 ];
 
 describe("localized content contracts", () => {
-  it("keeps the Chinese source free of the English name", async () => {
-    const source = await readFile("src/content/site.zh.ts", "utf8");
-    expect(source).not.toContain("Qihan Bao");
-    expect(siteZh.identity.name).toBe("包启涵");
+  it("uses Kian as the shared public identity", async () => {
+    const sources = await Promise.all([
+      readFile("src/content/site.zh.ts", "utf8"),
+      readFile("src/content/site.en.ts", "utf8"),
+    ]);
+
+    for (const source of sources) {
+      expect(source).not.toContain("Qihan Bao");
+      expect(source).not.toContain("包启涵");
+    }
+
+    expect(siteZh.identity.name).toBe("Kian");
+    expect(siteEn.identity.name).toBe("Kian");
   });
 
   it("keeps only the language-entry Chinese text on the English page", () => {

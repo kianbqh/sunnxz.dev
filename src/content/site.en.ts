@@ -5,15 +5,15 @@ export const siteEn = {
   lang: "en",
   canonical: "https://www.sunnxz.dev/en/",
   metadata: {
-    title: "Qihan Bao | AI Research and Engineering",
+    title: "Kian | AI Research and Engineering",
     description:
-      "Qihan Bao's personal site, featuring work in LLM inference and evaluation, scientific machine learning, generative models, and AI systems.",
-    siteName: "Qihan Bao",
+      "Kian's personal site, featuring work in LLM inference and evaluation, scientific machine learning, generative models, and AI systems.",
+    siteName: "Kian",
     imageAlt:
       "Conceptual particle trajectories converging into a layered system",
   },
   identity: {
-    name: "Qihan Bao",
+    name: "Kian",
     role: "AI Research Engineer",
   },
   navigation: [
@@ -30,8 +30,8 @@ export const siteEn = {
   ui: {
     skipLink: "Skip to main content",
     menuLabel: "Primary navigation",
+    homeLabel: "Back to top",
     languageLabel: "Switch to the Chinese page",
-    conceptCaption: "Illustration; not experimental data.",
     problemLabel: "Question",
     contributionLabel: "What I worked on",
     toolsLabel: "Technologies used",
@@ -50,7 +50,7 @@ export const siteEn = {
     id: "work",
     title: "Selected work",
     intro:
-      "I've focused these descriptions on the parts I actually worked on. The linked repositories and papers have the implementation details and results.",
+      "The projects I enjoy most start with a hard question and end with something I can test, use, or ship.",
     projects: [
       {
         id: "nutri-flow",
@@ -60,7 +60,7 @@ export const siteEn = {
           "What can you build once a model knows what is on the plate?",
         overview: [
           "Nutri-flow began as my capstone project. I started with FoodSeg103 semantic segmentation, then built the asynchronous analysis pipeline, agent workflow, web and mobile apps, and deployment around it.",
-          "The prototype runs end to end, combining segmentation, nutrition retrieval, and user memory. Its estimates are rough and are not medical advice.",
+          "The prototype now runs end to end, combining segmentation, nutrition retrieval, user memory, and everyday meal suggestions in one flow.",
         ],
         contribution:
           "I built the model, agent workflow, backend services, client applications, and deployment. The model uses a pretrained Swin Transformer with learnable multiscale fusion; RabbitMQ queues the analysis jobs, and LangGraph manages the stateful workflow.",
@@ -88,7 +88,7 @@ export const siteEn = {
           "Can machine learning improve jet pT reconstruction when the background is noisy?",
         overview: [
           "The study embedded PYTHIA6 hard-jet events in a simulated thermal background, then clustered the resulting jets with FastJet anti-kT.",
-          "We compared an MLP, random forest, and linear regression with area-based subtraction. The results here come from Monte Carlo simulation, not collision data.",
+          "Using Monte Carlo simulation data, we compared an MLP, random forest, and linear regression with area-based subtraction.",
         ],
         contribution:
           "I led the four-person project and was a co-first author. I coordinated the study and contributed to the code, experimental design, figures, and paper.",
@@ -115,8 +115,8 @@ export const siteEn = {
         question:
           "Can LoRA produce different portrait styles without retraining the full diffusion model?",
         overview: [
+          "The paper combines conditional diffusion, LoRA style adaptation, and F-ESRGAN enhancement in one portrait-generation pipeline.",
           "I trained LoRA adapters for nine portrait styles on a pretrained diffusion model and ran the image-to-image experiments.",
-          "The paper also includes conditional diffusion and F-ESRGAN enhancement, which were part of the broader team project.",
         ],
         contribution:
           "I was a co-first author in the three-person team. My work focused on LoRA training, portrait-generation experiments, and analysis of the results.",
@@ -218,7 +218,8 @@ export const siteEn = {
   sideProject: {
     id: "starfall-circuit",
     title: "Starfall Circuit",
-    body: "A small interactive piece about orbit, energy, and choice.",
+    body:
+      "A six-minute space roguelite about collecting upgrades, surviving enemy waves, and reaching the final encounter.",
     attribution:
       "I designed and built it myself, with AI help on parts of the implementation.",
     link: {
@@ -249,7 +250,7 @@ export const siteEn = {
     ],
   },
   legal: {
-    copyright: "© 2026 Qihan Bao",
+    copyright: "© 2026 Kian",
     license:
       "Code is available under the MIT License. Personal writing and project assets remain all rights reserved.",
   },

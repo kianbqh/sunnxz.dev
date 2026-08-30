@@ -55,7 +55,14 @@ const enPayload = en.payload;
 const routePayload = `${zh.contentPayload}\n${en.contentPayload}`;
 const localPathPattern = /(?:C|G):[\\/][^\\/"'<>\s]/iu;
 
-assert(!zhPayload.includes("Qihan Bao"), "Chinese export contains the English name");
+for (const [locale, payload] of [
+  ["Chinese", zhPayload],
+  ["English", enPayload],
+]) {
+  assert(payload.includes("Kian"), `${locale} export is missing the public name`);
+  assert(!payload.includes("Qihan Bao"), `${locale} export contains the former name`);
+  assert(!payload.includes("包启涵"), `${locale} export contains the former Chinese name`);
+}
 assert(
   zhPayload.includes('<html lang="zh-CN"'),
   "Chinese export has the wrong html lang",
@@ -64,7 +71,6 @@ assert(
   enPayload.includes('<html lang="en"'),
   "English export has the wrong html lang",
 );
-assert(enPayload.includes("Qihan Bao"), "English export is missing the name");
 assert(
   zh.html.includes('hrefLang="x-default"'),
   "Chinese export is missing x-default",
@@ -87,22 +93,22 @@ for (const page of [zh.html, en.html]) {
 }
 assert(
   zh.html.includes('property="og:title"') &&
-    zh.html.includes('content="包启涵'),
+    zh.html.includes('content="Kian'),
   "Chinese export is missing localized Open Graph metadata",
 );
 assert(
   en.html.includes('property="og:title"') &&
-    en.html.includes('content="Qihan Bao'),
+    en.html.includes('content="Kian'),
   "English export is missing localized Open Graph metadata",
 );
 assert(
   zh.html.includes('"@type":"Person"') &&
-    zh.html.includes('"name":"包启涵"'),
+    zh.html.includes('"name":"Kian"'),
   "Chinese export is missing localized Person JSON-LD",
 );
 assert(
   en.html.includes('"@type":"Person"') &&
-    en.html.includes('"name":"Qihan Bao"'),
+    en.html.includes('"name":"Kian"'),
   "English export is missing localized Person JSON-LD",
 );
 
@@ -116,6 +122,13 @@ const forbidden = [
   /tel:/iu,
   /(?:^|\D)1[3-9]\d{9}(?:\D|$)/u,
 ];
+
+for (const caption of [
+  "页面概念图，与实验结果无关",
+  "Illustration; not experimental data.",
+]) {
+  assert(!routePayload.includes(caption), `Export contains removed caption: ${caption}`);
+}
 
 for (const pattern of forbidden) {
   assert(!pattern.test(routePayload), `Export matched forbidden pattern: ${pattern}`);

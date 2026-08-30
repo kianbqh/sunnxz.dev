@@ -62,8 +62,8 @@ export type SiteContent = {
   ui: {
     skipLink: string;
     menuLabel: string;
+    homeLabel: string;
     languageLabel: string;
-    conceptCaption: string;
     problemLabel: string;
     contributionLabel: string;
     toolsLabel: string;

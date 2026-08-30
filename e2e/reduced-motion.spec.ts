@@ -7,6 +7,8 @@ test("reduced motion keeps content visible and disables the pin", async ({ page 
   await expect(page.locator("[data-story-hero]")).toBeVisible();
   await expect(page.locator("[data-story-flagship]")).toBeVisible();
   await expect(page.locator("[data-reveal]").first()).toBeVisible();
+  await expect(page.locator("[data-particle-flow]")).toHaveCount(3);
+  await expect(page.locator("[data-particle-flow]").first()).toBeHidden();
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
   await expect(page.locator(".page-motion-root")).not.toHaveClass(/story-enhanced/);
 });

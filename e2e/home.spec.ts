@@ -2,8 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  { path: "/", lang: "zh-CN", name: "包启涵", otherName: "Qihan Bao" },
-  { path: "/en/", lang: "en", name: "Qihan Bao", otherName: null },
+  { path: "/", lang: "zh-CN", name: "Kian", otherName: "Qihan Bao" },
+  { path: "/en/", lang: "en", name: "Kian", otherName: "Qihan Bao" },
 ] as const;
 
 for (const route of routes) {
@@ -99,6 +99,21 @@ test("language switch preserves the current section", async ({ page }) => {
   await page.locator(".language-switch").click();
   await page.waitForURL("**/en/#research");
   expect(new URL(page.url()).hash).toBe("#research");
+});
+
+test("English project titles stay inside their layout columns", async ({ page }) => {
+  await page.goto("/en/");
+
+  for (const projectId of ["jet-pt", "psdiffusion"]) {
+    const project = page.locator(`[data-project-id="${projectId}"]`);
+    const headingBox = await project.locator(".project-heading").boundingBox();
+    const titleBox = await project.locator(".project-heading h2").boundingBox();
+
+    expect(titleBox?.x ?? -1).toBeGreaterThanOrEqual((headingBox?.x ?? 0) - 1);
+    expect((titleBox?.x ?? 0) + (titleBox?.width ?? 0)).toBeLessThanOrEqual(
+      (headingBox?.x ?? 0) + (headingBox?.width ?? 0) + 1,
+    );
+  }
 });
 
 for (const path of ["/", "/en/"]) {

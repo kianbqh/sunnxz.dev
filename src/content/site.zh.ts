@@ -5,14 +5,14 @@ export const siteZh = {
   lang: "zh-CN",
   canonical: "https://www.sunnxz.dev/",
   metadata: {
-    title: "包启涵 | AI 研究与工程",
+    title: "Kian | AI 研究与工程",
     description:
-      "包启涵的个人主页，记录我在 LLM 推理与评测、科学机器学习和 AI 系统上的项目与实验。",
-    siteName: "包启涵",
+      "Kian 的个人主页，记录我在 LLM 推理与评测、科学机器学习和 AI 系统上的项目与实验。",
+    siteName: "Kian",
     imageAlt: "由粒子轨迹组成的抽象系统图",
   },
   identity: {
-    name: "包启涵",
+    name: "Kian",
     role: "AI 研究与工程",
   },
   navigation: [
@@ -29,8 +29,8 @@ export const siteZh = {
   ui: {
     skipLink: "跳至主要内容",
     menuLabel: "主导航",
+    homeLabel: "返回页面顶部",
     languageLabel: "切换到英文页面",
-    conceptCaption: "页面概念图，与实验结果无关",
     problemLabel: "问题",
     contributionLabel: "我做的部分",
     toolsLabel: "用到的技术",
@@ -38,7 +38,7 @@ export const siteZh = {
     sideProjectLabel: "业余项目",
   },
   hero: {
-    headline: "把研究做成系统",
+    headline: "让想法在现实中运行",
     lede:
       "我主要做 LLM 推理与评测，也会动手把视觉模型、Agent 和后端服务接进完整应用。",
     principle: "保持好奇，保持思考。",
@@ -48,8 +48,7 @@ export const siteZh = {
   work: {
     id: "work",
     title: "做过的项目",
-    intro:
-      "这里放了三个项目：一个毕业设计和两项合作研究。具体实现和实验结果可以看 GitHub 与论文。",
+    intro: "我喜欢顺着一个问题往下做，直到实验有了结果，代码也有了去处。",
     projects: [
       {
         id: "nutri-flow",
@@ -58,7 +57,7 @@ export const siteZh = {
         question: "识别出餐盘里的食物之后，接下来还能做什么？",
         overview: [
           "Nutri-flow 是我的毕业设计。我从 FoodSeg103 语义分割开始，后来加入营养检索、用户记忆和 Agent 工作流，也完成了 Web 端、移动端和部署。",
-          "目前的原型会先对餐图做食物分割和营养检索，再结合用户记录生成日常饮食建议。营养估算只作粗略参考，不提供医疗建议。",
+          "目前的原型会先对餐图做食物分割和营养检索，再结合用户记录生成日常饮食建议，整套流程已经可以端到端运行。",
         ],
         contribution:
           "模型和应用都由我独立完成。分割模型采用预训练 Swin Transformer 和可学习的多尺度融合；异步任务由 RabbitMQ 处理，有状态工作流用 LangGraph 组织。",
@@ -86,7 +85,7 @@ export const siteZh = {
           "热背景噪声很强时，机器学习能不能把喷注 pT 重建得更准？",
         overview: [
           "我们用 PYTHIA6 hard-jet events 和模拟热背景构建数据，再通过 FastJet anti-kT 完成喷注聚类。",
-          "我们随后比较了 MLP、随机森林、线性回归和 area-based subtraction 的响应分布。数据来自 Monte Carlo 模拟，不是真实碰撞数据。论文题目沿用 jet energy，但模型实际预测的是喷注 pT。",
+          "我们随后用 Monte Carlo 模拟数据比较了 MLP、随机森林、线性回归和 area-based subtraction 的响应分布。",
         ],
         contribution:
           "这是一个四人项目，我担任项目负责人和共同第一作者，负责推进研究，并参与代码、实验设计、结果图和论文写作。",
@@ -113,8 +112,8 @@ export const siteZh = {
         question:
           "不重新训练整个扩散模型，能不能用 LoRA 生成不同的人像风格？",
         overview: [
-          "我在预训练扩散模型上训练了 9 类人像风格 LoRA，并完成 image-to-image 生成实验。",
-          "论文还包含条件扩散与 F-ESRGAN 高分辨率增强，这两部分属于团队整体工作。",
+          "论文把条件扩散、LoRA 风格适配和 F-ESRGAN 高分辨率增强串进同一套人像生成流程。",
+          "我在预训练扩散模型上完成了 9 类人像风格的 LoRA 训练与 image-to-image 实验。",
         ],
         contribution:
           "我在三人团队中担任共同第一作者，主要负责 LoRA 训练、生成实验和相关结果整理。",
@@ -213,7 +212,7 @@ export const siteZh = {
   sideProject: {
     id: "starfall-circuit",
     title: "星烬回路",
-    body: "一个关于轨道、能量与选择的交互小作品。",
+    body: "一个六分钟一局的太空肉鸽小游戏，在敌潮中收集强化，撑到最后。",
     attribution: "我独立完成设计与开发，部分实现由 AI 协助。",
     link: {
       id: "starfall-live",
@@ -242,7 +241,7 @@ export const siteZh = {
     ],
   },
   legal: {
-    copyright: "© 2026 包启涵",
+    copyright: "© 2026 Kian",
     license: "代码采用 MIT 许可，个人文案与项目素材保留所有权利。",
   },
 } satisfies SiteContent;
