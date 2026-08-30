@@ -5,15 +5,15 @@ export const siteZh = {
   lang: "zh-CN",
   canonical: "https://www.sunnxz.dev/",
   metadata: {
-    title: "包启涵 | AI 研究工程与系统",
+    title: "包启涵 | AI 研究与工程",
     description:
-      "包启涵的个人主页，记录 LLM 推理与评测、科学机器学习、生成模型实验，以及把研究做成系统的项目。",
+      "包启涵的个人主页，记录我在 LLM 推理与评测、科学机器学习和 AI 系统上的项目与实验。",
     siteName: "包启涵",
-    imageAlt: "粒子轨迹汇入多层系统的概念视觉",
+    imageAlt: "由粒子轨迹组成的抽象系统图",
   },
   identity: {
     name: "包启涵",
-    role: "AI 研究工程师",
+    role: "AI 研究与工程",
   },
   navigation: [
     { label: "作品", href: "#work" },
@@ -30,41 +30,38 @@ export const siteZh = {
     skipLink: "跳至主要内容",
     menuLabel: "主导航",
     languageLabel: "切换到英文页面",
-    conceptCaption: "概念视觉，不代表实验数据",
+    conceptCaption: "页面概念图，与实验结果无关",
     problemLabel: "问题",
-    contributionLabel: "个人贡献",
-    boundaryLabel: "边界",
-    toolsLabel: "实现线索",
+    contributionLabel: "我做的部分",
+    toolsLabel: "用到的技术",
     externalLabel: "在新标签页打开",
-    sideProjectLabel: "兴趣侧项目",
+    sideProjectLabel: "业余项目",
   },
   hero: {
-    headline: "在模型与真实世界之间",
+    headline: "把研究做成系统",
     lede:
-      "我关注 LLM 推理与评测，也把视觉模型、Agent 与后端工程连接成可运行、可审视的系统。",
+      "我主要做 LLM 推理与评测，也会动手把视觉模型、Agent 和后端服务接进完整应用。",
     principle: "保持好奇，保持思考。",
-    primaryCta: { label: "看精选作品", href: "#work" },
-    secondaryCta: { label: "聊聊研究与系统", href: "#contact" },
+    primaryCta: { label: "看我的项目", href: "#work" },
+    secondaryCta: { label: "找我聊聊", href: "#contact" },
   },
   work: {
     id: "work",
-    title: "精选作品",
+    title: "做过的项目",
     intro:
-      "模型只是起点。我更关心个人具体做了什么，系统怎样落地，以及证据能够支持怎样的结论。",
+      "这里放了三个项目：一个毕业设计和两项合作研究。具体实现和实验结果可以看 GitHub 与论文。",
     projects: [
       {
         id: "nutri-flow",
         title: "Nutri-flow",
-        descriptor: "从视觉模型到完整系统",
-        question: "识别一张餐图之后，模型结果怎样变成能被真实使用的反馈？",
+        descriptor: "从一张餐图到一套完整应用",
+        question: "识别出餐盘里的食物之后，接下来还能做什么？",
         overview: [
-          "我从 FoodSeg103 语义分割出发，独立完成模型训练、异步分析链路、Agent 工作流、Web 与移动端以及部署。",
-          "系统将分割结果与营养检索和用户记忆汇合，再生成带规则降级路径的建议。",
+          "Nutri-flow 是我的毕业设计。我从 FoodSeg103 语义分割开始，后来加入营养检索、用户记忆和 Agent 工作流，也完成了 Web 端、移动端和部署。",
+          "目前的原型会先对餐图做食物分割和营养检索，再结合用户记录生成日常饮食建议。营养估算只作粗略参考，不提供医疗建议。",
         ],
         contribution:
-          "模型、Agent、后端、前端与部署均由我独立完成。实现包含预训练 Swin Transformer、可学习多尺度融合、RabbitMQ 异步任务，以及基于 LangGraph 的有状态工作流。",
-        boundary:
-          "这是毕业设计与受控演示系统。营养估算只提供粗略参考，不是医疗工具。",
+          "模型和应用都由我独立完成。分割模型采用预训练 Swin Transformer 和可学习的多尺度融合；异步任务由 RabbitMQ 处理，有状态工作流用 LangGraph 组织。",
         technologies: [
           "Swin Transformer",
           "LangGraph",
@@ -84,17 +81,15 @@ export const siteZh = {
       {
         id: "jet-pt",
         title: "喷注 pT 重建",
-        descriptor: "科学机器学习与实验评测",
+        descriptor: "高背景环境下的喷注 pT 重建",
         question:
-          "在高背景噪声中，机器学习能否改善喷注横动量重建的响应分布？",
+          "热背景噪声很强时，机器学习能不能把喷注 pT 重建得更准？",
         overview: [
-          "研究使用 PYTHIA6 hard-jet events 与模拟热背景构建数据，通过 FastJet anti-kT 完成喷注聚类。",
-          "实验比较 MLP、随机森林、线性回归与 area-based subtraction。",
+          "我们用 PYTHIA6 hard-jet events 和模拟热背景构建数据，再通过 FastJet anti-kT 完成喷注聚类。",
+          "我们随后比较了 MLP、随机森林、线性回归和 area-based subtraction 的响应分布。数据来自 Monte Carlo 模拟，不是真实碰撞数据。论文题目沿用 jet energy，但模型实际预测的是喷注 pT。",
         ],
         contribution:
-          "作为四人团队项目负责人和共同第一作者，我统筹研究推进，并深度参与代码、实验设计、结果图绘制与论文写作。",
-        boundary:
-          "实验基于 Monte Carlo 模拟，不代表在真实碰撞数据上的验证。论文正式题名沿用 jet energy，项目叙事使用实际预测目标喷注横动量。",
+          "这是一个四人项目，我担任项目负责人和共同第一作者，负责推进研究，并参与代码、实验设计、结果图和论文写作。",
         technologies: [
           "PYTHIA6",
           "FastJet",
@@ -114,17 +109,15 @@ export const siteZh = {
       {
         id: "psdiffusion",
         title: "PSDiffusion",
-        descriptor: "LoRA 风格适配实验",
+        descriptor: "九种风格的 LoRA 人像实验",
         question:
-          "怎样在不重新训练基础扩散模型的前提下，探索不同人像风格的适配效果？",
+          "不重新训练整个扩散模型，能不能用 LoRA 生成不同的人像风格？",
         overview: [
-          "我在预训练扩散模型上开展 9 类风格 LoRA 训练与 image-to-image 生成实验。",
-          "论文整体系统还包含条件扩散与 F-ESRGAN 高分辨率增强。",
+          "我在预训练扩散模型上训练了 9 类人像风格 LoRA，并完成 image-to-image 生成实验。",
+          "论文还包含条件扩散与 F-ESRGAN 高分辨率增强，这两部分属于团队整体工作。",
         ],
         contribution:
-          "作为三人论文团队共同第一作者，我主要负责 LoRA 训练和生成人像实验。",
-        boundary:
-          "LoRA 实验是我的已确认个人贡献。F-ESRGAN 与论文整体架构不能直接归为我的独立实现。",
+          "我在三人团队中担任共同第一作者，主要负责 LoRA 训练、生成实验和相关结果整理。",
         technologies: ["Diffusion", "LoRA", "image-to-image", "F-ESRGAN"],
         links: [
           {
@@ -141,35 +134,34 @@ export const siteZh = {
   research: {
     id: "research",
     attitude: {
-      title: "研究不是把结果说满",
+      title: "先把实验记录做好",
       body:
-        "我更在意问题是否定义清楚，评测能否复查，以及结论的强度是否与证据匹配。成功的实验值得呈现，负结果、限制和停止条件也值得保留。",
+        "我会先把问题和评测方式定清楚，再把每轮实验留好记录。样本量不够时，就不急着下结论。",
     },
     note: {
       id: "qwen-ttc",
       period: "2026.03 至 2026.04",
-      title: "一次没有长成论文的 test-time compute 探索",
+      title: "一次没有写成论文的 test-time compute 实验",
       body:
-        "我曾与一位德国高校博士合作，使用 Qwen2.5 在 MATH 与 AIME 2024 上进行小规模采样实验，并通过 Slurm 管理集群任务，观察不同推理预算下的表现。",
+        "2026 年春天，我和一位德国高校的博士生一起，用 Qwen2.5 在 MATH 与 AIME 2024 上做过一轮小规模采样实验。我负责用 Slurm 跑集群任务，比较不同推理预算下的表现。",
       findings: [
-        "先让评测口径和实验记录可复查，再扩大计算预算。",
-        "当样本不足时，停止强化结论也是研究判断的一部分。",
+        "这次只做到小样本探索，样本量不足以得出稳定结论，最后没有论文或公开结果。",
+        "具体 checkpoint 和完整实验记录后来没能恢复。以后再做类似实验，我会先固定评测口径，把每轮结果留档，再决定要不要增加算力。",
       ],
-      boundary:
-        "项目只完成小样本探索，没有形成成熟结论或公开成果。具体模型规格与完整实验记录未能恢复，因此不将它表述为 scaling law 或系统性训练经验。",
     },
   },
   journey: {
     id: "journey",
     title: "经历与教育",
-    intro: "几段经历共同塑造了我对模型、实验和系统边界的理解。",
+    intro:
+      "我在西南大学读完软件工程本科，也参加过一次校企毕业实训；接下来的入学时间还没确定。",
     entries: [
       {
         id: "swu",
         period: "2022.09 至 2026.07",
         title: "西南大学",
         subtitle: "软件工程工学学士",
-        body: "已完成本科学习并正式毕业。",
+        body: "2026 年 7 月毕业。",
       },
       {
         id: "chinasoft",
@@ -177,38 +169,38 @@ export const siteZh = {
         title: "重庆中软卓越信息技术有限公司",
         subtitle: "校企毕业实训",
         body:
-          "在六人团队中担任项目经理兼智能体设计负责人，负责工作拆解、协作推进，以及基于 MaxKB 的智能家居 Agent/RAG 工作流和工具路由设计。",
+          "在六人团队中担任项目经理兼智能体设计负责人，负责拆分任务、协调进度，并设计基于 MaxKB 的智能家居 Agent/RAG 工作流和工具路由。",
       },
       {
         id: "ucsd",
         period: "入学时间待定",
         title: "UC San Diego",
         subtitle: "ECE 硕士项目录取",
-        body: "已获 ECE 硕士项目录取，入学时间待定。",
+        body: "已经拿到 ECE 硕士项目录取，入学时间还在安排中。",
       },
     ],
   },
   now: {
     id: "now",
-    title: "现在，我在把推理问题和系统问题放到同一张桌上",
+    title: "最近在做什么",
     body:
-      "当前关注 LLM 推理、评测与系统实现，同时持续维护已经完成的项目，并为家庭自用工具探索更自然的结构化录入方式。",
+      "最近主要在看 LLM 推理与评测，也在整理以前的项目，同时给家里人做一个饮食记录小程序。",
     threads: [
       {
         id: "llm-inference",
         title: "LLM 推理与评测",
-        body: "关注测试时计算、采样策略，以及能够被复查的评测设计。",
+        body: "在看 test-time compute、采样策略和评测设计，尤其关心不同设置该怎么比较。",
       },
       {
         id: "systems",
         title: "模型进入系统",
-        body: "关注模型服务、异步任务、失败降级和真实使用边界。",
+        body: "继续琢磨模型接进应用后的问题：服务怎么拆、异步任务怎么排、模型调用失败后怎么办。",
       },
       {
         id: "home-daily-diet",
         title: "home-daily-diet",
         body:
-          "一个仅供本人家庭使用的饮食微信小程序。基础系统已经实现，语音输入与 LLM 结构化菜谱录入仍在开发中。",
+          "给家里人用的饮食微信小程序。基础功能已经能用，语音输入和 LLM 辅助的菜谱录入还在开发。",
         link: {
           id: "home-daily-diet-github",
           label: "查看 GitHub",
@@ -221,8 +213,8 @@ export const siteZh = {
   sideProject: {
     id: "starfall-circuit",
     title: "星烬回路",
-    body: "一个关于轨道、能量与选择的交互式小作品。",
-    attribution: "独立设计与开发，AI 辅助实现。",
+    body: "一个关于轨道、能量与选择的交互小作品。",
+    attribution: "我独立完成设计与开发，部分实现由 AI 协助。",
     link: {
       id: "starfall-live",
       label: "进入星烬回路",
@@ -232,8 +224,8 @@ export const siteZh = {
   },
   contact: {
     id: "contact",
-    title: "如果你也在研究模型如何走向真实系统，我们可以聊聊",
-    body: "欢迎交流 LLM 推理与评测、Applied ML、Agent 系统和研究工程。",
+    title: "联系我",
+    body: "如果你也在做 LLM 推理与评测、Applied ML 或 Agent 系统，欢迎来信交流。",
     links: [
       {
         id: "email",

@@ -5,9 +5,9 @@ export const siteEn = {
   lang: "en",
   canonical: "https://www.sunnxz.dev/en/",
   metadata: {
-    title: "Qihan Bao | AI Research and Systems Engineering",
+    title: "Qihan Bao | AI Research and Engineering",
     description:
-      "The personal site of Qihan Bao, exploring LLM inference and evaluation, scientific machine learning, generative models, and end-to-end AI systems.",
+      "Qihan Bao's personal site, featuring work in LLM inference and evaluation, scientific machine learning, generative models, and AI systems.",
     siteName: "Qihan Bao",
     imageAlt:
       "Conceptual particle trajectories converging into a layered system",
@@ -19,7 +19,7 @@ export const siteEn = {
   navigation: [
     { label: "Work", href: "#work" },
     { label: "Research", href: "#research" },
-    { label: "Journey", href: "#journey" },
+    { label: "Experience", href: "#journey" },
     { label: "Now", href: "#now" },
     { label: "Contact", href: "#contact" },
   ],
@@ -31,42 +31,39 @@ export const siteEn = {
     skipLink: "Skip to main content",
     menuLabel: "Primary navigation",
     languageLabel: "Switch to the Chinese page",
-    conceptCaption: "Concept visual, not experimental data",
+    conceptCaption: "Illustration; not experimental data.",
     problemLabel: "Question",
-    contributionLabel: "My contribution",
-    boundaryLabel: "Boundary",
-    toolsLabel: "Implementation threads",
+    contributionLabel: "What I worked on",
+    toolsLabel: "Technologies used",
     externalLabel: "Opens in a new tab",
     sideProjectLabel: "Side project",
   },
   hero: {
     headline: "Between models and the real world",
     lede:
-      "I study model reasoning and evaluation, then turn those ideas into systems people can inspect and use.",
+      "I work on LLM inference and evaluation, and build applications around models, agents, and backend systems.",
     principle: "Stay curious. Keep thinking.",
-    primaryCta: { label: "Explore selected work", href: "#work" },
-    secondaryCta: { label: "Start a conversation", href: "#contact" },
+    primaryCta: { label: "See my work", href: "#work" },
+    secondaryCta: { label: "Get in touch", href: "#contact" },
   },
   work: {
     id: "work",
     title: "Selected work",
     intro:
-      "A model is only the beginning. I care about individual contribution, system behavior, and whether each conclusion is supported by evidence.",
+      "I've focused these descriptions on the parts I actually worked on. The linked repositories and papers have the implementation details and results.",
     projects: [
       {
         id: "nutri-flow",
         title: "Nutri-flow",
-        descriptor: "From vision model to complete system",
+        descriptor: "From a meal photo to a working application",
         question:
-          "What happens after a vision model recognizes the food in an image?",
+          "What can you build once a model knows what is on the plate?",
         overview: [
-          "I built Nutri-flow end to end, from FoodSeg103 semantic segmentation and asynchronous analysis to an Agent workflow, clients, and deployment.",
-          "The system combines segmentation, nutrition retrieval, and user memory before generating advice with a rules-based fallback.",
+          "Nutri-flow began as my capstone project. I started with FoodSeg103 semantic segmentation, then built the asynchronous analysis pipeline, agent workflow, web and mobile apps, and deployment around it.",
+          "The prototype runs end to end, combining segmentation, nutrition retrieval, and user memory. Its estimates are rough and are not medical advice.",
         ],
         contribution:
-          "I implemented the model, Agent workflow, backend services, client applications, and deployment. The system uses a pretrained Swin Transformer, learnable multiscale fusion, RabbitMQ, and LangGraph.",
-        boundary:
-          "This is a graduation project and controlled demonstration. Its nutrition estimates are approximate and are not medical guidance.",
+          "I built the model, agent workflow, backend services, client applications, and deployment. The model uses a pretrained Swin Transformer with learnable multiscale fusion; RabbitMQ queues the analysis jobs, and LangGraph manages the stateful workflow.",
         technologies: [
           "Swin Transformer",
           "LangGraph",
@@ -86,17 +83,15 @@ export const siteEn = {
       {
         id: "jet-pt",
         title: "Jet pT reconstruction",
-        descriptor: "Scientific machine learning and evaluation",
+        descriptor: "Jet pT reconstruction in simulated high-background events",
         question:
-          "Can machine learning improve jet transverse momentum reconstruction in a high-background setting?",
+          "Can machine learning improve jet pT reconstruction when the background is noisy?",
         overview: [
-          "The study embedded PYTHIA6 hard-jet events in simulated thermal background and clustered jets with FastJet anti-kT.",
-          "We compared MLP, random forest, and linear regression models with area-based subtraction.",
+          "The study embedded PYTHIA6 hard-jet events in a simulated thermal background, then clustered the resulting jets with FastJet anti-kT.",
+          "We compared an MLP, random forest, and linear regression with area-based subtraction. The results here come from Monte Carlo simulation, not collision data.",
         ],
         contribution:
-          "As project lead and a co-first author in a four-person team, I coordinated the study and contributed to the code, experimental design, figures, and paper.",
-        boundary:
-          "The evaluation used Monte Carlo simulation rather than real collision data. The published title refers to jet energy, while this page follows the actual target, jet transverse momentum.",
+          "I led the four-person project and was a co-first author. I coordinated the study and contributed to the code, experimental design, figures, and paper.",
         technologies: [
           "PYTHIA6",
           "FastJet",
@@ -116,17 +111,15 @@ export const siteEn = {
       {
         id: "psdiffusion",
         title: "PSDiffusion",
-        descriptor: "LoRA adaptation experiments",
+        descriptor: "LoRA portrait experiments in nine styles",
         question:
-          "How can distinct portrait styles be explored without retraining a foundation diffusion model?",
+          "Can LoRA produce different portrait styles without retraining the full diffusion model?",
         overview: [
-          "I trained LoRA adapters for nine portrait style categories on a pretrained diffusion model and ran image-to-image experiments.",
-          "The paper's wider system also included conditional diffusion and F-ESRGAN enhancement.",
+          "I trained LoRA adapters for nine portrait styles on a pretrained diffusion model and ran the image-to-image experiments.",
+          "The paper also includes conditional diffusion and F-ESRGAN enhancement, which were part of the broader team project.",
         ],
         contribution:
-          "As a co-first author in a three-person team, my confirmed contribution was the LoRA training and portrait generation experiments.",
-        boundary:
-          "The LoRA experiments are my confirmed work. The F-ESRGAN component and full paper architecture should not be attributed to me individually.",
+          "I was a co-first author in the three-person team. My work focused on LoRA training, portrait-generation experiments, and analysis of the results.",
         technologies: ["Diffusion", "LoRA", "image-to-image", "F-ESRGAN"],
         links: [
           {
@@ -143,79 +136,76 @@ export const siteEn = {
   research: {
     id: "research",
     attitude: {
-      title: "Research also means knowing when the evidence is not enough",
+      title: "What I look for in an experiment",
       body:
-        "I care about precise questions, reviewable evaluation, and conclusions that do not outrun the evidence. Successful experiments matter, but so do limitations and the decision to stop.",
+        "I want the question to be clear, the evaluation to be easy to check, and the claim to match the evidence. If the evidence is not strong enough, I would rather stop there than force a conclusion.",
     },
     note: {
       id: "qwen-ttc",
       period: "Mar 2026 to Apr 2026",
-      title: "A test-time compute study that did not become a paper",
+      title: "A test-time compute experiment that did not become a paper",
       body:
-        "I worked with a doctoral researcher at a German university on small-scale Qwen2.5 sampling experiments for MATH and AIME 2024. I used Slurm to manage cluster jobs and explore different inference budgets.",
+        "In spring 2026, I worked with a PhD student at a German university on a small set of Qwen2.5 sampling experiments on MATH and AIME 2024. I used Slurm to run the cluster jobs and compare different inference budgets.",
       findings: [
-        "Make the evaluation and experiment record reviewable before scaling the compute budget.",
-        "Stopping short of a strong claim can be the correct research decision.",
+        "The sample was too small for a stable conclusion, so we stopped instead of trying to turn it into a paper.",
+        "The main lesson was to get the evaluation setup and experiment records right before spending more compute.",
       ],
-      boundary:
-        "The work remained exploratory and produced no mature conclusion or public result. The exact checkpoint and complete record were not retained, so I do not present it as a scaling law or systematic model training experience.",
     },
   },
   journey: {
     id: "journey",
-    title: "Journey and education",
-    intro:
-      "These experiences shaped how I think about models, experiments, and the boundaries of real systems.",
+    title: "Education and experience",
+    intro: "My degree, an industry training project, and the next step I'm still arranging.",
     entries: [
       {
         id: "swu",
         period: "Sep 2022 to Jul 2026",
         title: "Southwest University",
         subtitle: "Bachelor of Engineering in Software Engineering",
-        body: "Completed the degree and formally graduated.",
+        body: "Graduated in July 2026.",
       },
       {
         id: "chinasoft",
         period: "Mar 2025 to May 2025",
         title: "Chinasoft Excellence, Chongqing",
-        subtitle: "University-industry graduation training",
+        subtitle: "University-industry capstone program",
         body:
-          "Served as project manager and Agent design lead in a six-person team. I coordinated delivery and designed a MaxKB smart-home Agent/RAG workflow with tool and data-source routing.",
+          "I was the project manager and agent design lead in a six-person team. I coordinated delivery and designed a MaxKB smart-home agent/RAG workflow with tool and data-source routing.",
       },
       {
         id: "ucsd",
-        period: "Enrollment timing pending",
+        period: "Enrollment date TBD",
         title: "University of California San Diego",
         subtitle:
           "Admitted to the M.S. program in Electrical and Computer Engineering",
         body:
-          "I have received admission to the ECE master's program. My enrollment timing is pending.",
+          "I've been admitted to the ECE master's program and am still arranging my enrollment date.",
       },
     ],
   },
   now: {
     id: "now",
-    title: "I am bringing inference questions and systems questions together",
+    title: "What I'm working on now",
     body:
-      "My current focus is LLM inference, evaluation, and systems work. I also maintain completed projects and explore more natural structured input for a household tool.",
+      "Most of my time is going into LLM inference and evaluation. I'm also maintaining older projects and building a diet-tracking mini program for my family.",
     threads: [
       {
         id: "llm-inference",
         title: "LLM inference and evaluation",
         body:
-          "Exploring test-time compute, sampling strategies, and evaluation designs that can be inspected and reproduced.",
+          "I'm exploring test-time compute, sampling strategies, and evaluation design, with an emphasis on keeping clear experiment records.",
       },
       {
         id: "systems",
-        title: "Models inside systems",
+        title: "Putting models into applications",
         body:
-          "Thinking about model serving, asynchronous work, graceful fallback, and the boundary between a demo and dependable use.",
+          "I'm working on the engineering around complete applications: how to split services, queue work, and fall back when something fails.",
       },
       {
         id: "home-daily-diet",
         title: "home-daily-diet",
         body:
-          "A WeChat Mini Program used only by my household. The core application is implemented, while voice input and LLM-assisted structured recipe entry remain in development.",
+          "A diet-tracking WeChat Mini Program for my family. The core features are working; voice input and LLM-assisted recipe entry are still in development.",
         link: {
           id: "home-daily-diet-github",
           label: "View on GitHub",
@@ -228,9 +218,9 @@ export const siteEn = {
   sideProject: {
     id: "starfall-circuit",
     title: "Starfall Circuit",
-    body: "A small interactive experiment about orbit, energy, and choice.",
+    body: "A small interactive piece about orbit, energy, and choice.",
     attribution:
-      "Independently designed and developed, with AI-assisted implementation.",
+      "I designed and built it myself, with AI help on parts of the implementation.",
     link: {
       id: "starfall-live",
       label: "Enter Starfall Circuit",
@@ -240,10 +230,9 @@ export const siteEn = {
   },
   contact: {
     id: "contact",
-    title:
-      "If you are also exploring how models become real systems, let us talk",
+    title: "If you'd like to talk about any of this, get in touch",
     body:
-      "I welcome conversations about LLM inference and evaluation, applied machine learning, Agent systems, and research engineering.",
+      "I'm always happy to talk about LLM inference and evaluation, applied machine learning, agent systems, or systems engineering.",
     links: [
       {
         id: "email",

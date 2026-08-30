@@ -120,10 +120,6 @@ function ProjectDetails({
         <h3>{content.ui.contributionLabel}</h3>
         <p>{project.contribution}</p>
       </div>
-      <div className="detail-block">
-        <h3>{content.ui.boundaryLabel}</h3>
-        <p>{project.boundary}</p>
-      </div>
     </div>
   );
 }
@@ -303,10 +299,6 @@ function Research({ content }: { content: SiteContent }) {
               {content.research.note.findings.map((finding) => (
                 <p key={finding}>{finding}</p>
               ))}
-            </div>
-            <div className="boundary-note">
-              <h3>{content.ui.boundaryLabel}</h3>
-              <p>{content.research.note.boundary}</p>
             </div>
           </div>
         </article>

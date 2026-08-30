@@ -53,6 +53,7 @@ const en = await readPagePayload("en/index.html", ["en/index.txt"]);
 const zhPayload = zh.payload;
 const enPayload = en.payload;
 const routePayload = `${zh.contentPayload}\n${en.contentPayload}`;
+const localPathPattern = /(?:C|G):[\\/][^\\/"'<>\s]/iu;
 
 assert(!zhPayload.includes("Qihan Bao"), "Chinese export contains the English name");
 assert(
@@ -111,7 +112,7 @@ const forbidden = [
   /\bgap\b/iu,
   /production-ready/iu,
   /Qihan_Bao_经历事实库/u,
-  /(?:C|G):\\/u,
+  localPathPattern,
   /tel:/iu,
   /(?:^|\D)1[3-9]\d{9}(?:\D|$)/u,
 ];
@@ -148,7 +149,8 @@ const exportText = (
   await Promise.all(textFiles.map((file) => read(file)))
 ).join("\n");
 assert(
-  !/Qihan_Bao_经历事实库|(?:C|G):[\\/]/iu.test(exportText),
+  !exportText.includes("Qihan_Bao_经历事实库") &&
+    !localPathPattern.test(exportText),
   "Export contains a private filename or local path",
 );
 

@@ -25,7 +25,6 @@ export type ProjectContent = {
   question: string;
   overview: string[];
   contribution: string;
-  boundary: string;
   technologies: string[];
   links: ExternalLink[];
 };
@@ -67,7 +66,6 @@ export type SiteContent = {
     conceptCaption: string;
     problemLabel: string;
     contributionLabel: string;
-    boundaryLabel: string;
     toolsLabel: string;
     externalLabel: string;
     sideProjectLabel: string;
@@ -97,7 +95,6 @@ export type SiteContent = {
       title: string;
       body: string;
       findings: string[];
-      boundary: string;
     };
   };
   journey: {
