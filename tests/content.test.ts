@@ -58,6 +58,17 @@ describe("localized content contracts", () => {
     expect(enSections).toEqual(sectionIds);
   });
 
+  it("keeps education entries aligned across locales", () => {
+    const zhEntries = siteZh.journey.entries.map(({ id }) => id);
+    const enEntries = siteEn.journey.entries.map(({ id }) => id);
+
+    expect(zhEntries).toEqual(["swu", "ucsd"]);
+    expect(enEntries).toEqual(zhEntries);
+    expect(siteEn.journey.entries[0]?.title).toBe(
+      "Southwest University, China",
+    );
+  });
+
   it("keeps project ids and evidence links aligned", () => {
     const zhProjects = siteZh.work.projects.map(({ id, links }) => ({
       id,

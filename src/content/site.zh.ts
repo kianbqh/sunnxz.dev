@@ -152,8 +152,7 @@ export const siteZh = {
   journey: {
     id: "journey",
     title: "经历与教育",
-    intro:
-      "我在西南大学读完软件工程本科，也参加过一次校企毕业实训；接下来的入学时间还没确定。",
+    intro: "我在西南大学读完软件工程本科，接下来的入学时间还没确定。",
     entries: [
       {
         id: "swu",
@@ -161,14 +160,6 @@ export const siteZh = {
         title: "西南大学",
         subtitle: "软件工程工学学士",
         body: "2026 年 7 月毕业。",
-      },
-      {
-        id: "chinasoft",
-        period: "2025.03 至 2025.05",
-        title: "重庆中软卓越信息技术有限公司",
-        subtitle: "校企毕业实训",
-        body:
-          "在六人团队中担任项目经理兼智能体设计负责人，负责拆分任务、协调进度，并设计基于 MaxKB 的智能家居 Agent/RAG 工作流和工具路由。",
       },
       {
         id: "ucsd",
