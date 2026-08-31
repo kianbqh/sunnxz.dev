@@ -155,22 +155,15 @@ export const siteEn = {
   journey: {
     id: "journey",
     title: "Education and experience",
-    intro: "My degree, an industry training project, and the next step I'm still arranging.",
+    intro:
+      "I finished my software engineering degree at Southwest University. I'm still working out the timing for what comes next.",
     entries: [
       {
         id: "swu",
         period: "Sep 2022 to Jul 2026",
-        title: "Southwest University",
+        title: "Southwest University, China",
         subtitle: "Bachelor of Engineering in Software Engineering",
         body: "Graduated in July 2026.",
-      },
-      {
-        id: "chinasoft",
-        period: "Mar 2025 to May 2025",
-        title: "Chinasoft Excellence, Chongqing",
-        subtitle: "University-industry capstone program",
-        body:
-          "I was the project manager and agent design lead in a six-person team. I coordinated delivery and designed a MaxKB smart-home agent/RAG workflow with tool and data-source routing.",
       },
       {
         id: "ucsd",
