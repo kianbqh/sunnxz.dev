@@ -1,6 +1,8 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useSyncExternalStore } from "react";
+
+import { useMotionPreference } from "@/lib/motion-preference";
 
 const DesktopMotion = lazy(() =>
   import("@/components/DesktopMotion").then((module) => ({
@@ -8,22 +10,23 @@ const DesktopMotion = lazy(() =>
   })),
 );
 
+const desktopQuery = "(min-width: 960px)";
+
+function subscribeDesktop(listener: () => void) {
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+}
+
 export function PageMotion() {
-  const [motionEnabled, setMotionEnabled] = useState(false);
+  const { enabled } = useMotionPreference();
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    () => window.matchMedia(desktopQuery).matches,
+    () => false,
+  );
 
-  useEffect(() => {
-    const query = window.matchMedia(
-      "(min-width: 960px) and (prefers-reduced-motion: no-preference)",
-    );
-    const syncPreference = () => setMotionEnabled(query.matches);
-
-    syncPreference();
-    query.addEventListener("change", syncPreference);
-
-    return () => query.removeEventListener("change", syncPreference);
-  }, []);
-
-  return motionEnabled ? (
+  return enabled && isDesktop ? (
     <Suspense fallback={null}>
       <DesktopMotion />
     </Suspense>

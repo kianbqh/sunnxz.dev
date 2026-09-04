@@ -19,7 +19,7 @@ export const siteEn = {
   navigation: [
     { label: "Work", href: "#work" },
     { label: "Research", href: "#research" },
-    { label: "Experience", href: "#journey" },
+    { label: "Education", href: "#journey" },
     { label: "Now", href: "#now" },
     { label: "Contact", href: "#contact" },
   ],
@@ -41,7 +41,7 @@ export const siteEn = {
   hero: {
     headline: "Between models and the real world",
     lede:
-      "I work on LLM inference and evaluation, and build applications around models, agents, and backend systems.",
+      "I study LLM inference and evaluation, and build applications with models, agents, and backend services.",
     principle: "Stay curious. Keep thinking.",
     primaryCta: { label: "See my work", href: "#work" },
     secondaryCta: { label: "Get in touch", href: "#contact" },
@@ -54,16 +54,26 @@ export const siteEn = {
     projects: [
       {
         id: "nutri-flow",
+        media: {
+          desktop: {
+            src: "/images/nutriflow-segmentation.webp",
+            alt: "Nutri-flow web app showing segmented food regions and categories",
+          },
+          mobile: {
+            src: "/images/nutriflow-mobile.webp",
+            alt: "Meal preview and upload screen in the Nutri-flow mobile app",
+          },
+          caption: "Food segmentation on the web, meal uploads on mobile. Open either image for the full screenshot.",
+        },
         title: "Nutri-flow",
         descriptor: "From a meal photo to a working application",
         question:
           "What can you build once a model knows what is on the plate?",
         overview: [
-          "Nutri-flow began as my capstone project. I started with FoodSeg103 semantic segmentation, then built the asynchronous analysis pipeline, agent workflow, web and mobile apps, and deployment around it.",
-          "The prototype now runs end to end, combining segmentation, nutrition retrieval, user memory, and everyday meal suggestions in one flow.",
+          "My capstone connects meal photos, food segmentation, nutrition retrieval, and user history to everyday meal suggestions. The full workflow runs on web and mobile.",
         ],
         contribution:
-          "I built the model, agent workflow, backend services, client applications, and deployment. The model uses a pretrained Swin Transformer with learnable multiscale fusion; RabbitMQ queues the analysis jobs, and LangGraph manages the stateful workflow.",
+          "I built and deployed the full application. I trained a Swin Transformer segmentation model with learnable multiscale fusion on FoodSeg103, then connected the analysis pipeline with RabbitMQ and LangGraph.",
         technologies: [
           "Swin Transformer",
           "LangGraph",
@@ -83,15 +93,14 @@ export const siteEn = {
       {
         id: "jet-pt",
         title: "Jet pT reconstruction",
-        descriptor: "Jet pT reconstruction in simulated high-background events",
+        descriptor: "Machine learning in a simulated thermal background",
         question:
           "Can machine learning improve jet pT reconstruction when the background is noisy?",
         overview: [
-          "The study embedded PYTHIA6 hard-jet events in a simulated thermal background, then clustered the resulting jets with FastJet anti-kT.",
-          "Using Monte Carlo simulation data, we compared an MLP, random forest, and linear regression with area-based subtraction.",
+          "We embedded PYTHIA6 events in a simulated thermal background and clustered jets with FastJet anti-kT, then compared MLP, random forest, and linear regression against area-based subtraction.",
         ],
         contribution:
-          "I led the four-person project and was a co-first author. I coordinated the study and contributed to the code, experimental design, figures, and paper.",
+          "As project lead and co-first author in a four-person team, I coordinated the study and contributed to the code, experimental design, figures, and paper.",
         technologies: [
           "PYTHIA6",
           "FastJet",
@@ -115,11 +124,10 @@ export const siteEn = {
         question:
           "Can LoRA produce different portrait styles without retraining the full diffusion model?",
         overview: [
-          "The paper combines conditional diffusion, LoRA style adaptation, and F-ESRGAN enhancement in one portrait-generation pipeline.",
-          "I trained LoRA adapters for nine portrait styles on a pretrained diffusion model and ran the image-to-image experiments.",
+          "The paper combines conditional diffusion, LoRA style adaptation, and F-ESRGAN enhancement in a portrait-generation pipeline.",
         ],
         contribution:
-          "I was a co-first author in the three-person team. My work focused on LoRA training, portrait-generation experiments, and analysis of the results.",
+          "As co-first author in a three-person team, I trained LoRA adapters for nine portrait styles, ran image-to-image experiments, and organized the results.",
         technologies: ["Diffusion", "LoRA", "image-to-image", "F-ESRGAN"],
         links: [
           {
@@ -136,34 +144,32 @@ export const siteEn = {
   research: {
     id: "research",
     attitude: {
-      title: "What I look for in an experiment",
+      title: "Questions worth testing",
       body:
-        "I want the question to be clear, the evaluation to be easy to check, and the claim to match the evidence. If the evidence is not strong enough, I would rather stop there than force a conclusion.",
+        "When one setting changes, why does the result move? I start with an evaluation plan, then record and compare each run.",
     },
     note: {
       id: "qwen-ttc",
       period: "Mar 2026 to Apr 2026",
-      title: "A test-time compute experiment that did not become a paper",
+      title: "Qwen2.5: inference budgets and math reasoning",
       body:
-        "In spring 2026, I worked with a PhD student at a German university on a small set of Qwen2.5 sampling experiments on MATH and AIME 2024. I used Slurm to run the cluster jobs and compare different inference budgets.",
+        "With a PhD student at a German university, I explored Qwen2.5 sampling on MATH and AIME 2024. I ran the cluster jobs with Slurm and compared inference budgets.",
       findings: [
-        "The sample was too small for a stable conclusion, so we stopped instead of trying to turn it into a paper.",
-        "The main lesson was to get the evaluation setup and experiment records right before spending more compute.",
+        "This was a small-sample exploration, without a stable conclusion yet.",
       ],
     },
   },
   journey: {
     id: "journey",
-    title: "Education and experience",
-    intro:
-      "I finished my software engineering degree at Southwest University. I'm still working out the timing for what comes next.",
+    title: "Education",
+    intro: "",
     entries: [
       {
         id: "swu",
         period: "Sep 2022 to Jul 2026",
         title: "Southwest University, China",
         subtitle: "Bachelor of Engineering in Software Engineering",
-        body: "Graduated in July 2026.",
+        body: "",
       },
       {
         id: "ucsd",
@@ -171,28 +177,27 @@ export const siteEn = {
         title: "University of California San Diego",
         subtitle:
           "Admitted to the M.S. program in Electrical and Computer Engineering",
-        body:
-          "I've been admitted to the ECE master's program and am still arranging my enrollment date.",
+        body: "",
       },
     ],
   },
   now: {
     id: "now",
-    title: "What I'm working on now",
+    title: "What I'm working on",
     body:
-      "Most of my time is going into LLM inference and evaluation. I'm also maintaining older projects and building a diet-tracking mini program for my family.",
+      "More experiments, ongoing projects, and small tools for everyday life.",
     threads: [
       {
         id: "llm-inference",
         title: "LLM inference and evaluation",
         body:
-          "I'm exploring test-time compute, sampling strategies, and evaluation design, with an emphasis on keeping clear experiment records.",
+          "Exploring test-time compute, sampling strategies, and evaluation design to compare how different settings perform.",
       },
       {
         id: "systems",
-        title: "Putting models into applications",
+        title: "Models in applications",
         body:
-          "I'm working on the engineering around complete applications: how to split services, queue work, and fall back when something fails.",
+          "Working through service boundaries, asynchronous jobs, and failure recovery to keep model-powered applications running reliably.",
       },
       {
         id: "home-daily-diet",
@@ -224,7 +229,7 @@ export const siteEn = {
   },
   contact: {
     id: "contact",
-    title: "If you'd like to talk about any of this, get in touch",
+    title: "Let's talk",
     body:
       "I'm always happy to talk about LLM inference and evaluation, applied machine learning, agent systems, or systems engineering.",
     links: [

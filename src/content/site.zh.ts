@@ -18,7 +18,7 @@ export const siteZh = {
   navigation: [
     { label: "作品", href: "#work" },
     { label: "研究", href: "#research" },
-    { label: "经历", href: "#journey" },
+    { label: "教育", href: "#journey" },
     { label: "正在做", href: "#now" },
     { label: "联系", href: "#contact" },
   ],
@@ -40,7 +40,7 @@ export const siteZh = {
   hero: {
     headline: "让想法在现实中运行",
     lede:
-      "我主要做 LLM 推理与评测，也会动手把视觉模型、Agent 和后端服务接进完整应用。",
+      "我研究 LLM 推理与评测，也把模型、Agent 和后端服务接成应用。",
     principle: "保持好奇，保持思考。",
     primaryCta: { label: "看我的项目", href: "#work" },
     secondaryCta: { label: "找我聊聊", href: "#contact" },
@@ -52,15 +52,25 @@ export const siteZh = {
     projects: [
       {
         id: "nutri-flow",
+        media: {
+          desktop: {
+            src: "/images/nutriflow-segmentation.webp",
+            alt: "Nutri-flow Web 端的餐图分割结果，标出食物区域与类别",
+          },
+          mobile: {
+            src: "/images/nutriflow-mobile.webp",
+            alt: "Nutri-flow 移动端的餐图预览与上传界面",
+          },
+          caption: "Web 端食物分割与移动端餐图上传。点击可查看完整截图。",
+        },
         title: "Nutri-flow",
         descriptor: "从一张餐图到一套完整应用",
         question: "识别出餐盘里的食物之后，接下来还能做什么？",
         overview: [
-          "Nutri-flow 是我的毕业设计。我从 FoodSeg103 语义分割开始，后来加入营养检索、用户记忆和 Agent 工作流，也完成了 Web 端、移动端和部署。",
-          "目前的原型会先对餐图做食物分割和营养检索，再结合用户记录生成日常饮食建议，整套流程已经可以端到端运行。",
+          "我的毕业设计：从餐图上传、食物分割到营养检索，再结合用户记录生成饮食建议。整套流程已在 Web 与移动端打通。",
         ],
         contribution:
-          "模型和应用都由我独立完成。分割模型采用预训练 Swin Transformer 和可学习的多尺度融合；异步任务由 RabbitMQ 处理，有状态工作流用 LangGraph 组织。",
+          "我独立完成模型、前后端与部署。在 FoodSeg103 上训练分割模型，以 Swin Transformer 和可学习的多尺度融合提取特征，再用 RabbitMQ 与 LangGraph 串联异步分析。",
         technologies: [
           "Swin Transformer",
           "LangGraph",
@@ -84,11 +94,10 @@ export const siteZh = {
         question:
           "热背景噪声很强时，机器学习能不能把喷注 pT 重建得更准？",
         overview: [
-          "我们用 PYTHIA6 hard-jet events 和模拟热背景构建数据，再通过 FastJet anti-kT 完成喷注聚类。",
-          "我们随后用 Monte Carlo 模拟数据比较了 MLP、随机森林、线性回归和 area-based subtraction 的响应分布。",
+          "用 PYTHIA6 与模拟热背景构建事件，经 FastJet anti-kT 聚类后，比较 MLP、随机森林、线性回归与面积法背景扣除的响应分布。",
         ],
         contribution:
-          "这是一个四人项目，我担任项目负责人和共同第一作者，负责推进研究，并参与代码、实验设计、结果图和论文写作。",
+          "我担任四人团队的项目负责人和共同第一作者，组织研究，参与代码、实验设计、结果图与论文写作。",
         technologies: [
           "PYTHIA6",
           "FastJet",
@@ -112,11 +121,10 @@ export const siteZh = {
         question:
           "不重新训练整个扩散模型，能不能用 LoRA 生成不同的人像风格？",
         overview: [
-          "论文把条件扩散、LoRA 风格适配和 F-ESRGAN 高分辨率增强串进同一套人像生成流程。",
-          "我在预训练扩散模型上完成了 9 类人像风格的 LoRA 训练与 image-to-image 实验。",
+          "论文将条件扩散、LoRA 风格适配与 F-ESRGAN 增强串成一套人像生成流程。",
         ],
         contribution:
-          "我在三人团队中担任共同第一作者，主要负责 LoRA 训练、生成实验和相关结果整理。",
+          "作为三人团队的共同第一作者，我完成了 9 类人像风格的 LoRA 训练、image-to-image 实验与结果整理。",
         technologies: ["Diffusion", "LoRA", "image-to-image", "F-ESRGAN"],
         links: [
           {
@@ -133,40 +141,39 @@ export const siteZh = {
   research: {
     id: "research",
     attitude: {
-      title: "先把实验记录做好",
+      title: "用实验回答问题",
       body:
-        "我会先把问题和评测方式定清楚，再把每轮实验留好记录。样本量不够时，就不急着下结论。",
+        "改变一个设置，结果为什么会变？我习惯先明确评测方式，再逐轮记录和比较。",
     },
     note: {
       id: "qwen-ttc",
       period: "2026.03 至 2026.04",
-      title: "一次没有写成论文的 test-time compute 实验",
+      title: "Qwen2.5：推理预算与解题表现",
       body:
-        "2026 年春天，我和一位德国高校的博士生一起，用 Qwen2.5 在 MATH 与 AIME 2024 上做过一轮小规模采样实验。我负责用 Slurm 跑集群任务，比较不同推理预算下的表现。",
+        "和一位德国高校的博士生合作，在 MATH 与 AIME 2024 上探索 Qwen2.5 的采样表现。我用 Slurm 运行集群任务，比较不同推理预算。",
       findings: [
-        "这次只做到小样本探索，样本量不足以得出稳定结论，最后没有论文或公开结果。",
-        "具体 checkpoint 和完整实验记录后来没能恢复。以后再做类似实验，我会先固定评测口径，把每轮结果留档，再决定要不要增加算力。",
+        "这轮探索样本较少，尚未形成稳定结论。",
       ],
     },
   },
   journey: {
     id: "journey",
-    title: "经历与教育",
-    intro: "我在西南大学读完软件工程本科，接下来的入学时间还没确定。",
+    title: "教育",
+    intro: "",
     entries: [
       {
         id: "swu",
         period: "2022.09 至 2026.07",
         title: "西南大学",
         subtitle: "软件工程工学学士",
-        body: "2026 年 7 月毕业。",
+        body: "",
       },
       {
         id: "ucsd",
         period: "入学时间待定",
         title: "UC San Diego",
-        subtitle: "ECE 硕士项目录取",
-        body: "已经拿到 ECE 硕士项目录取，入学时间还在安排中。",
+        subtitle: "ECE 硕士项目，已获录取",
+        body: "",
       },
     ],
   },
@@ -174,17 +181,17 @@ export const siteZh = {
     id: "now",
     title: "最近在做什么",
     body:
-      "最近主要在看 LLM 推理与评测，也在整理以前的项目，同时给家里人做一个饮食记录小程序。",
+      "继续做实验、维护项目，也给日常生活写些小工具。",
     threads: [
       {
         id: "llm-inference",
         title: "LLM 推理与评测",
-        body: "在看 test-time compute、采样策略和评测设计，尤其关心不同设置该怎么比较。",
+        body: "探索 test-time compute、采样策略与评测设计，比较不同设置的表现。",
       },
       {
         id: "systems",
-        title: "模型进入系统",
-        body: "继续琢磨模型接进应用后的问题：服务怎么拆、异步任务怎么排、模型调用失败后怎么办。",
+        title: "模型与应用",
+        body: "琢磨服务拆分、异步任务与失败回退，让模型在应用中可靠运行。",
       },
       {
         id: "home-daily-diet",

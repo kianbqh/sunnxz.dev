@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
+import { useMotionPreference } from "@/lib/motion-preference";
+
 gsap.registerPlugin(useGSAP);
 
 type ParticleFlowVariant = "hero" | "flagship" | "research";
@@ -97,17 +99,16 @@ function setPoint(
 
 export function ParticleFlow({ variant }: { variant: ParticleFlowVariant }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { enabled } = useMotionPreference();
 
   useGSAP(
     () => {
       const canvas = canvasRef.current;
       const context = canvas?.getContext("2d", { alpha: true });
 
-      if (!canvas || !context) {
+      if (!canvas || !context || !enabled) {
         return;
       }
-
-      const media = window.matchMedia("(prefers-reduced-motion: no-preference)");
 
       let width = 0;
       let height = 0;
@@ -115,7 +116,6 @@ export function ParticleFlow({ variant }: { variant: ParticleFlowVariant }) {
       let frameAccumulator = 0;
       let particles: Particle[] = [];
       let inView = false;
-      let motionAllowed = media.matches;
       let tickerAttached = false;
       let frameInterval = 1000 / 45;
       const point: Point = { x: 0, y: 0 };
@@ -164,19 +164,20 @@ export function ParticleFlow({ variant }: { variant: ParticleFlowVariant }) {
       };
 
       const tick = (_time: number, deltaTime: number) => {
-        frameAccumulator += deltaTime;
+        const frameTime = Math.min(deltaTime, 50);
+        elapsed += frameTime / 1000;
+        frameAccumulator += frameTime;
 
         if (frameAccumulator < frameInterval) {
           return;
         }
 
-        elapsed += Math.min(frameAccumulator, 50) / 1000;
         frameAccumulator %= frameInterval;
         draw();
       };
 
       const syncTicker = () => {
-        const shouldRun = inView && !document.hidden && motionAllowed;
+        const shouldRun = inView && !document.hidden;
 
         if (shouldRun && !tickerAttached) {
           gsap.ticker.add(tick);
@@ -184,6 +185,7 @@ export function ParticleFlow({ variant }: { variant: ParticleFlowVariant }) {
         } else if (!shouldRun && tickerAttached) {
           gsap.ticker.remove(tick);
           tickerAttached = false;
+          frameAccumulator = 0;
         }
       };
 
@@ -214,21 +216,9 @@ export function ParticleFlow({ variant }: { variant: ParticleFlowVariant }) {
         { rootMargin: "160px 0px" },
       );
       const onVisibilityChange = () => syncTicker();
-      const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
-        motionAllowed = event.matches;
-        syncTicker();
-
-        if (!motionAllowed) {
-          context.clearRect(0, 0, width, height);
-        } else {
-          resize();
-        }
-      };
-
       resizeObserver.observe(canvas);
       intersectionObserver.observe(canvas);
       document.addEventListener("visibilitychange", onVisibilityChange);
-      media.addEventListener("change", onMotionPreferenceChange);
       resize();
 
       return () => {
@@ -238,10 +228,10 @@ export function ParticleFlow({ variant }: { variant: ParticleFlowVariant }) {
         resizeObserver.disconnect();
         intersectionObserver.disconnect();
         document.removeEventListener("visibilitychange", onVisibilityChange);
-        media.removeEventListener("change", onMotionPreferenceChange);
+        context.clearRect(0, 0, width, height);
       };
     },
-    { dependencies: [variant], revertOnUpdate: true },
+    { dependencies: [variant, enabled], revertOnUpdate: true },
   );
 
   return (
@@ -249,6 +239,7 @@ export function ParticleFlow({ variant }: { variant: ParticleFlowVariant }) {
       ref={canvasRef}
       className="particle-flow"
       data-particle-flow={variant}
+      data-motion-active={enabled}
       aria-hidden="true"
     />
   );

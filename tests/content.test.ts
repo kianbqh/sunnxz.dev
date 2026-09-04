@@ -83,6 +83,28 @@ describe("localized content contracts", () => {
     expect(enProjects).toEqual(zhProjects);
   });
 
+  it("uses the same real Nutri-flow screenshots with localized descriptions", () => {
+    const zhMedia = siteZh.work.projects[0].media;
+    const enMedia = siteEn.work.projects[0].media;
+
+    if (!zhMedia || !enMedia) {
+      throw new Error("Nutri-flow screenshots must be present in both locales");
+    }
+
+    expect(zhMedia.desktop.src).toBe("/images/nutriflow-segmentation.webp");
+    expect(zhMedia.mobile.src).toBe("/images/nutriflow-mobile.webp");
+    expect(enMedia.desktop.src).toBe(zhMedia.desktop.src);
+    expect(enMedia.mobile.src).toBe(zhMedia.mobile.src);
+    expect(enMedia.desktop.alt).not.toBe(zhMedia.desktop.alt);
+    expect(enMedia.mobile.alt).not.toBe(zhMedia.mobile.alt);
+
+    for (const media of [zhMedia, enMedia]) {
+      expect(media.desktop.alt.trim().length).toBeGreaterThan(0);
+      expect(media.mobile.alt.trim().length).toBeGreaterThan(0);
+      expect(media.caption.trim().length).toBeGreaterThan(0);
+    }
+  });
+
   it("contains no forbidden punctuation or sensitive terms", () => {
     const serialized = `${JSON.stringify(siteZh)}\n${JSON.stringify(siteEn)}`;
     expect(serialized).not.toMatch(forbiddenDashes);

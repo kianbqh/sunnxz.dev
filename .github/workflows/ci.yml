@@ -50,8 +50,8 @@ jobs:
       - name: Audit exported content
         run: pnpm audit:export
 
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install browsers
+        run: pnpm exec playwright install --with-deps chromium webkit
 
       - name: Browser tests
         run: pnpm test:e2e

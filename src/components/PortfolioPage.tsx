@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 import Image from "next/image";
 import {
   ArrowUpRightIcon,
@@ -13,38 +11,10 @@ import type {
   SiteContent,
 } from "@/content/types";
 
-import { LanguageSwitch } from "./LanguageSwitch";
+import { SiteHeader } from "./SiteHeader";
+import { MotionToggle } from "./MotionToggle";
 import { PageMotion } from "./PageMotion";
 import { ParticleFlow } from "./ParticleFlow";
-
-function Header({ content }: { content: SiteContent }) {
-  return (
-    <header className="site-header">
-      <div className="shell header-inner">
-        <a className="wordmark" href="#top" aria-label={content.ui.homeLabel}>
-          {content.identity.name}
-        </a>
-
-        <nav className="primary-nav" aria-label={content.ui.menuLabel}>
-          {content.navigation.map((item, index) => (
-            <a
-              key={item.href}
-              className={index === 2 || index === 3 ? "nav-optional" : undefined}
-              href={item.href}
-            >
-              {item.label}
-            </a>
-          ))}
-          <LanguageSwitch
-            href={content.languageSwitch.href}
-            label={content.languageSwitch.label}
-            ariaLabel={content.ui.languageLabel}
-          />
-        </nav>
-      </div>
-    </header>
-  );
-}
 
 function HeroVisual({ content }: { content: SiteContent }) {
   return (
@@ -61,8 +31,8 @@ function HeroVisual({ content }: { content: SiteContent }) {
           height="1000"
           decoding="sync"
         />
-        <ParticleFlow variant="hero" />
       </picture>
+      <ParticleFlow variant="hero" />
     </figure>
   );
 }
@@ -134,7 +104,16 @@ function Hero({ content }: { content: SiteContent }) {
             <span aria-hidden="true">/</span>
             <span>{content.identity.role}</span>
           </p>
-          <h1 data-hero-title>{content.hero.headline}</h1>
+          <h1 data-hero-title>
+            {content.locale === "zh" ? (
+              <>
+                <span className="headline-phrase">让想法</span>
+                <span className="headline-phrase">在现实中运行</span>
+              </>
+            ) : (
+              content.hero.headline
+            )}
+          </h1>
           <p className="hero-lede" data-hero-copy>
             <span>{content.hero.lede}</span>
             <strong>{content.hero.principle}</strong>
@@ -166,19 +145,10 @@ function FlagshipWork({ content }: { content: SiteContent }) {
       className="flagship-panel anchor-section"
       aria-labelledby="work-title"
       data-story-flagship
+      data-project-id={project.id}
     >
-      <div className="flagship-media" data-flagship-media aria-hidden="true">
-        <img
-          src="/images/hero-system-desktop.webp"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          fetchPriority="low"
-        />
-        <ParticleFlow variant="flagship" />
-      </div>
-      <div className="flagship-shade" aria-hidden="true" />
       <div className="shell flagship-layout" data-flagship-copy>
+        <div className="flagship-copy">
         <div className="flagship-heading">
           <p className="section-label">{content.work.title}</p>
           <p className="project-descriptor">{project.descriptor}</p>
@@ -207,6 +177,44 @@ function FlagshipWork({ content }: { content: SiteContent }) {
             />
           </div>
         </div>
+        </div>
+        {project.media ? (
+          <figure className="product-visual">
+            <div className="product-screens">
+              <a
+                className="product-desktop"
+                href={project.media.desktop.src}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.media.desktop.alt}. ${content.ui.externalLabel}`}
+              >
+                <Image
+                  src={project.media.desktop.src}
+                  alt={project.media.desktop.alt}
+                  width={1387}
+                  height={702}
+                  sizes="(max-width: 959px) 100vw, 50vw"
+                />
+              </a>
+              <a
+                className="product-phone"
+                href={project.media.mobile.src}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.media.mobile.alt}. ${content.ui.externalLabel}`}
+              >
+                <Image
+                  src={project.media.mobile.src}
+                  alt={project.media.mobile.alt}
+                  width={400}
+                  height={866}
+                  sizes="(max-width: 959px) 30vw, 15vw"
+                />
+              </a>
+            </div>
+            <figcaption>{project.media.caption}</figcaption>
+          </figure>
+        ) : null}
       </div>
     </section>
   );
@@ -286,7 +294,7 @@ function Research({ content }: { content: SiteContent }) {
         <article className="research-note" data-reveal>
           <div className="note-heading">
             <p className="note-period">{content.research.note.period}</p>
-            <h2>{content.research.note.title}</h2>
+            <h3>{content.research.note.title}</h3>
           </div>
           <div className="note-body">
             <p className="note-lede">{content.research.note.body}</p>
@@ -312,7 +320,7 @@ function Journey({ content }: { content: SiteContent }) {
       <div className="shell journey-layout">
         <div className="journey-heading" data-reveal>
           <h2 id="journey-title">{content.journey.title}</h2>
-          <p>{content.journey.intro}</p>
+          {content.journey.intro ? <p>{content.journey.intro}</p> : null}
         </div>
         <div className="timeline">
           {content.journey.entries.map((entry) => (
@@ -321,7 +329,7 @@ function Journey({ content }: { content: SiteContent }) {
               <div>
                 <h3>{entry.title}</h3>
                 <p className="timeline-subtitle">{entry.subtitle}</p>
-                <p>{entry.body}</p>
+                {entry.body ? <p>{entry.body}</p> : null}
               </div>
             </article>
           ))}
@@ -385,11 +393,7 @@ function SideProject({ content }: { content: SiteContent }) {
           aria-label={`${content.sideProject.link.label}. ${content.ui.externalLabel}`}
         >
           <Image
-            src={
-              content.locale === "en"
-                ? "/images/starfall-gameplay.webp"
-                : "/images/starfall-circuit.webp"
-            }
+            src="/images/starfall-gameplay.webp"
             alt={content.sideProject.title}
             width={1600}
             height={900}
@@ -446,10 +450,12 @@ function Footer({ content }: { content: SiteContent }) {
 export function PortfolioPage({ content }: { content: SiteContent }) {
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" tabIndex={0}>
         {content.ui.skipLink}
       </a>
-      <Header content={content} />
+      <SiteHeader content={content}>
+        <MotionToggle locale={content.locale} />
+      </SiteHeader>
       <main id="main-content" className="page-motion-root" tabIndex={-1}>
         <Hero content={content} />
         <FlagshipWork content={content} />

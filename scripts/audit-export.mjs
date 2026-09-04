@@ -50,6 +50,7 @@ const zh = await readPagePayload("index.html", [
   "__next._full.txt",
 ]);
 const en = await readPagePayload("en/index.html", ["en/index.txt"]);
+const notFound = await readPagePayload("404.html");
 const zhPayload = zh.payload;
 const enPayload = en.payload;
 const routePayload = `${zh.contentPayload}\n${en.contentPayload}`;
@@ -58,11 +59,20 @@ const localPathPattern = /(?:C|G):[\\/][^\\/"'<>\s]/iu;
 for (const [locale, payload] of [
   ["Chinese", zhPayload],
   ["English", enPayload],
+  ["Not found", notFound.payload],
 ]) {
   assert(payload.includes("Kian"), `${locale} export is missing the public name`);
   assert(!payload.includes("Qihan Bao"), `${locale} export contains the former name`);
   assert(!payload.includes("包启涵"), `${locale} export contains the former Chinese name`);
 }
+const notFoundRobots = [
+  ...notFound.html.matchAll(/<meta\s+name="robots"\s+content="([^"]*)"[^>]*>/gu),
+];
+assert(
+  notFoundRobots.length === 1 &&
+    /(?:^|,\s*)noindex(?:\s*,|$)/iu.test(notFoundRobots[0][1]),
+  "404 export must contain exactly one noindex robots directive",
+);
 assert(
   zhPayload.includes('<html lang="zh-CN"'),
   "Chinese export has the wrong html lang",
@@ -145,6 +155,9 @@ for (const expected of [
   "images/starfall-circuit.webp",
   "images/starfall-gameplay.webp",
   "images/og-system.jpg",
+  "images/nutriflow-segmentation.webp",
+  "images/nutriflow-mobile.webp",
+  "404.html",
 ]) {
   assert(exportFiles.includes(expected), `Export is missing ${expected}`);
 }

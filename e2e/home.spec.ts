@@ -79,7 +79,9 @@ for (const route of routes) {
     );
 
     expect(headerBox?.height ?? 999).toBeLessThanOrEqual(80);
-    expect(actionBox?.y ?? 9999).toBeLessThan(page.viewportSize()?.height ?? 0);
+    expect((actionBox?.y ?? 9999) + (actionBox?.height ?? 0)).toBeLessThanOrEqual(
+      page.viewportSize()?.height ?? 0,
+    );
     await expect(firstButton).toHaveCSS("white-space", "nowrap");
     expect(new Set(navBoxes.map((box) => Math.round(box.top))).size).toBe(1);
   });
@@ -136,6 +138,7 @@ for (const path of ["/", "/en/"]) {
 
 test("skip link is the first keyboard stop", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", /^(on|off)$/);
   await page.keyboard.press("Tab");
   await expect(page.locator(".skip-link")).toBeFocused();
   await page.keyboard.press("Enter");

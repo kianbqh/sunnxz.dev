@@ -1,6 +1,9 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { useEffect, useRef, type SyntheticEvent } from "react";
+
+import { sectionIds, type SectionId } from "@/content/types";
+import { currentSection } from "@/lib/section-navigation";
 
 type LanguageSwitchProps = {
   href: "/" | "/en/";
@@ -13,14 +16,85 @@ export function LanguageSwitch({
   label,
   ariaLabel,
 }: LanguageSwitchProps) {
-  function preserveHash(event: MouseEvent<HTMLAnchorElement>) {
-    const hash = window.location.hash;
+  const pendingFragment = useRef<SectionId | null>(null);
 
-    if (!hash) {
-      return;
+  useEffect(() => {
+    let arrivalObserver: IntersectionObserver | undefined;
+
+    function clearPending() {
+      pendingFragment.current = null;
+      arrivalObserver?.disconnect();
     }
 
-    event.currentTarget.href = `${window.location.origin}${href}${hash}`;
+    function followFragment() {
+      arrivalObserver?.disconnect();
+      const fragment = sectionIds.find((id) => `#${id}` === window.location.hash);
+      pendingFragment.current = fragment ?? null;
+
+      if (!fragment || currentSection() === fragment) {
+        clearPending();
+        return;
+      }
+
+      const target = document.getElementById(fragment);
+      if (!target) {
+        clearPending();
+        return;
+      }
+
+      // Native fragment navigation can still be smoothly scrolling when the
+      // first click arrives. Keep that explicit destination until it reaches
+      // the reading line, or the visitor chooses to scroll somewhere else.
+      const headerBottom =
+        document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 72;
+      const readingLine = headerBottom + (window.innerHeight - headerBottom) * 0.25;
+      arrivalObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            clearPending();
+          }
+        },
+        {
+          rootMargin: `-${readingLine}px 0px -${Math.max(0, window.innerHeight - readingLine - 2)}px 0px`,
+        },
+      );
+      arrivalObserver.observe(target);
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      if (!(event.target instanceof Element) || !event.target.closest(".language-switch")) {
+        clearPending();
+      }
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+        clearPending();
+      }
+    }
+
+    followFragment();
+    window.addEventListener("hashchange", followFragment);
+    document.addEventListener("scrollend", clearPending);
+    document.addEventListener("wheel", clearPending, { passive: true });
+    document.addEventListener("touchmove", clearPending, { passive: true });
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      arrivalObserver?.disconnect();
+      window.removeEventListener("hashchange", followFragment);
+      document.removeEventListener("scrollend", clearPending);
+      document.removeEventListener("wheel", clearPending);
+      document.removeEventListener("touchmove", clearPending);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  function preserveReadingPosition(event: SyntheticEvent<HTMLAnchorElement>) {
+    const section = pendingFragment.current ?? currentSection();
+    event.currentTarget.href = `${href}${section ? `#${section}` : ""}`;
   }
 
   return (
@@ -29,7 +103,9 @@ export function LanguageSwitch({
       href={href}
       hrefLang={href === "/" ? "zh-CN" : "en"}
       aria-label={ariaLabel}
-      onClick={preserveHash}
+      onFocus={preserveReadingPosition}
+      onPointerDown={preserveReadingPosition}
+      onClick={preserveReadingPosition}
     >
       {label}
     </a>

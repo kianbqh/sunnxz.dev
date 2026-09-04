@@ -27,10 +27,15 @@ export type ProjectContent = {
   contribution: string;
   technologies: string[];
   links: ExternalLink[];
+  media?: {
+    desktop: { src: string; alt: string };
+    mobile: { src: string; alt: string };
+    caption: string;
+  };
 };
 
 export type JourneyEntry = {
-  id: "swu" | "chinasoft" | "ucsd";
+  id: "swu" | "ucsd";
   period: string;
   title: string;
   subtitle: string;
