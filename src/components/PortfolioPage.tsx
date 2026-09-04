@@ -30,6 +30,7 @@ function HeroVisual({ content }: { content: SiteContent }) {
           width="1584"
           height="1000"
           decoding="sync"
+          fetchPriority="high"
         />
       </picture>
       <ParticleFlow variant="hero" />
@@ -193,6 +194,7 @@ function FlagshipWork({ content }: { content: SiteContent }) {
                   alt={project.media.desktop.alt}
                   width={1387}
                   height={702}
+                  fetchPriority="low"
                   sizes="(max-width: 959px) 100vw, 50vw"
                 />
               </a>
@@ -208,6 +210,7 @@ function FlagshipWork({ content }: { content: SiteContent }) {
                   alt={project.media.mobile.alt}
                   width={400}
                   height={866}
+                  fetchPriority="low"
                   sizes="(max-width: 959px) 30vw, 15vw"
                 />
               </a>
