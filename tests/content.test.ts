@@ -105,6 +105,15 @@ describe("localized content contracts", () => {
     }
   });
 
+  it("keeps game copy focused on gameplay without an attribution paragraph", () => {
+    for (const content of [siteZh, siteEn]) {
+      expect(content.sideProject).not.toHaveProperty("attribution");
+      expect(content.sideProject.link.href).toBe("https://play.sunnxz.dev");
+    }
+    expect(siteZh.sideProject.body).toContain("肉鸽");
+    expect(siteEn.sideProject.body).toContain("roguelite");
+  });
+
   it("contains no forbidden punctuation or sensitive terms", () => {
     const serialized = `${JSON.stringify(siteZh)}\n${JSON.stringify(siteEn)}`;
     expect(serialized).not.toMatch(forbiddenDashes);

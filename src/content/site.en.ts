@@ -218,8 +218,6 @@ export const siteEn = {
     title: "Starfall Circuit",
     body:
       "A six-minute space roguelite about collecting upgrades, surviving enemy waves, and reaching the final encounter.",
-    attribution:
-      "I designed and built it myself, with AI help on parts of the implementation.",
     link: {
       id: "starfall-live",
       label: "Enter Starfall Circuit",

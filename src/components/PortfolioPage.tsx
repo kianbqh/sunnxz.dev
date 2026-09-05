@@ -381,7 +381,6 @@ function SideProject({ content }: { content: SiteContent }) {
           <p className="section-label">{content.ui.sideProjectLabel}</p>
           <h2 id="side-project-title">{content.sideProject.title}</h2>
           <p>{content.sideProject.body}</p>
-          <p className="side-attribution">{content.sideProject.attribution}</p>
           <ActionLink
             link={content.sideProject.link}
             externalLabel={content.ui.externalLabel}

@@ -211,7 +211,6 @@ export const siteZh = {
     id: "starfall-circuit",
     title: "星烬回路",
     body: "一个六分钟一局的太空肉鸽小游戏，在敌潮中收集强化，撑到最后。",
-    attribution: "我独立完成设计与开发，部分实现由 AI 协助。",
     link: {
       id: "starfall-live",
       label: "进入星烬回路",

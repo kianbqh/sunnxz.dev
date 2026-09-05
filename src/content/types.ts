@@ -123,7 +123,6 @@ export type SiteContent = {
     id: "starfall-circuit";
     title: string;
     body: string;
-    attribution: string;
     link: ExternalLink;
   };
   contact: {
