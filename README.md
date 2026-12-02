@@ -4,6 +4,10 @@ Kian 的双语个人网站，收录 AI 研究、工程项目和最近在做的�
 
 **[访问中文站](https://www.sunnxz.dev/)** · **[Read in English](https://www.sunnxz.dev/en/)**
 
+[![打开中文站。桌面把标题叠在金色粒子图旁，手机把标题和操作按钮放在图的上方。](docs/readme/responsive-home.webp)](https://www.sunnxz.dev/)
+
+同一个首页，在桌面给主视觉留出横向空间，在手机上先读介绍，再往下看作品。两张图都截自动效暂停后的中文站。右上角的控件可以随时切换动效。[观看暂停操作（GIF，约 7 秒）](docs/readme/motion-control.gif)
+
 ## 关于这个网站
 
 - **双语内容**：中文位于 `/`，英文位于 `/en/`，共用页面结构，各自维护文案与元信息。
