@@ -455,7 +455,7 @@ export function PortfolioPage({ content }: { content: SiteContent }) {
       <a className="skip-link" href="#main-content" tabIndex={0}>
         {content.ui.skipLink}
       </a>
-      <SiteHeader content={content}>
+      <SiteHeader content={content} classic>
         <MotionToggle locale={content.locale} />
       </SiteHeader>
       <main id="main-content" className="page-motion-root" tabIndex={-1}>

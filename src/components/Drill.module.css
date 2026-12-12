@@ -1,0 +1,161 @@
+.drill {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  padding: 18px clamp(16px, 2.6vw, 36px) 10px;
+  color: #101729;
+  background: #eef3ff;
+  border-radius: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar, .source, .reading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar strong { font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+.bar button, .source a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  color: #1941ce;
+  font-size: 14px;
+  font-weight: 600;
+  background: none;
+}
+
+.bar button:hover, .source a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+  margin-block: 12px 28px;
+  background: #dce6fd;
+  border-radius: 12px;
+}
+
+.steps label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 9px;
+}
+
+.steps label span { font: 12px ui-monospace, monospace; }
+.steps input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.steps label:hover { background: #f6f9ff; }
+.steps label:has(:checked) { background: #2149ed; color: white; }
+.steps label:has(:focus-visible), .bar button:focus-visible, .source a:focus-visible {
+  outline: 2px solid #101729;
+  outline-offset: 3px;
+}
+
+.reading {
+  color: #415171;
+  align-items: flex-end;
+  font-size: 14px;
+}
+
+.reading b, .reading span {
+  display: block;
+  color: #101729;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.reading b { font-size: 56px; letter-spacing: -.06em; }
+.reading span { font-size: 27px; letter-spacing: -.03em; }
+.reading div:last-child { text-align: right; }
+
+.strip {
+  display: flex;
+  margin-block: 18px;
+  gap: clamp(3px, 1cqw, 6px);
+  height: clamp(48px, 14cqw, 74px);
+}
+
+.strip i {
+  flex: 1;
+  border-radius: 3px;
+  background: #cedbf6;
+  box-shadow: inset 0 0 0 1px #b1c4eb;
+}
+
+.drill[data-drill="1"] .strip i {
+  background: repeating-linear-gradient(135deg, #476bf8 0 3px, #2349e9 3px 7px);
+  box-shadow: none;
+}
+
+.drill[data-drill="1"] .reading b { color: #b74209; }
+.drill[data-drill="2"] .strip i { background: #2149ed; box-shadow: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-motion="on"]) .drill[data-drill="1"] .strip i {
+    animation: fill 320ms ease-out;
+    transform-origin: bottom;
+  }
+}
+
+@keyframes fill {
+  from { transform: scaleY(.15); }
+  to { transform: scaleY(1); }
+}
+
+.drill .note {
+  color: #2d3d5b;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 3lh;
+  text-wrap: pretty;
+}
+
+.source {
+  border-top: 1px solid #c8d5f1;
+  margin-top: 16px;
+  color: #435475;
+  font-size: 13px;
+}
+.source span { min-width: 0; }
+
+/* Before hydration, show the recorded backlog without inactive controls. */
+:global(html:not([data-motion])) .bar button,
+:global(html:not([data-motion])) .steps { display: none; }
+:global(html:not([data-motion])) .bar { margin-bottom: 24px; }
+
+@container (max-width: 390px) {
+  .steps label span { display: none; }
+  .reading, .source a { font-size: 13px; }
+  .reading b { font-size: 44px; }
+  .reading span { font-size: 22px; }
+  .source { font-size: 12px; }
+  .drill .note { min-height: 4lh; }
+}
+
+@media (forced-colors: active) {
+  .steps label:has(:checked) { outline: 2px solid Highlight; }
+}

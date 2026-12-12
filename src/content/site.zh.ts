@@ -19,7 +19,7 @@ export const siteZh = {
     { label: "作品", href: "#work" },
     { label: "研究", href: "#research" },
     { label: "教育", href: "#journey" },
-    { label: "正在做", href: "#now" },
+    { label: "近况", href: "#now" },
     { label: "联系", href: "#contact" },
   ],
   languageSwitch: {
@@ -40,14 +40,14 @@ export const siteZh = {
   hero: {
     headline: "让想法在现实中运行",
     lede:
-      "我研究 LLM 推理与评测，也把模型、Agent 和后端服务接成应用。",
+      "我在 UC San Diego 攻读 ECE 硕士。我研究大模型如何推理、何时调用工具，以及怎样发现它们犯的错。",
     principle: "保持好奇，保持思考。",
-    primaryCta: { label: "看我的项目", href: "#work" },
-    secondaryCta: { label: "找我聊聊", href: "#contact" },
+    primaryCta: { label: "查看项目", href: "#work" },
+    secondaryCta: { label: "联系我", href: "#contact" },
   },
   work: {
     id: "work",
-    title: "做过的项目",
+    title: "精选项目",
     intro: "我喜欢顺着一个问题往下做，直到实验有了结果，代码也有了去处。",
     projects: [
       {
@@ -61,16 +61,16 @@ export const siteZh = {
             src: "/images/nutriflow-mobile.webp",
             alt: "Nutri-flow 移动端的餐图预览与上传界面",
           },
-          caption: "Web 端食物分割与移动端餐图上传。点击可查看完整截图。",
+          caption: "两张截图来自不同餐次，分别展示 Web 端分割与移动端上传。点击可查看完整截图。",
         },
         title: "Nutri-flow",
         descriptor: "从一张餐图到一套完整应用",
         question: "识别出餐盘里的食物之后，接下来还能做什么？",
         overview: [
-          "我的毕业设计：从餐图上传、食物分割到营养检索，再结合用户记录生成饮食建议。整套流程已在 Web 与移动端打通。",
+          "我的毕业设计：从餐图上传、食物分割到营养检索，再结合用户记录生成饮食建议。系统根据分割区域估算份量。一次验收实测中，模型把部分晚餐误判为糖果，生成的建议也跟着提醒用户少吃糖果。",
         ],
         contribution:
-          "我独立完成模型、前后端与部署。在 FoodSeg103 上训练分割模型，以 Swin Transformer 和可学习的多尺度融合提取特征，再用 RabbitMQ 与 LangGraph 串联异步分析。",
+          "我独立完成模型训练、前后端与部署，用 RabbitMQ 和 LangGraph 串联异步分析。",
         technologies: [
           "Swin Transformer",
           "LangGraph",
@@ -83,6 +83,46 @@ export const siteZh = {
             id: "nutri-flow-github",
             label: "查看 GitHub",
             href: "https://github.com/kianbqh/Nutri-flow",
+            external: true,
+          },
+        ],
+      },
+      {
+        id: "sentinel",
+        title: "Sentinel",
+        descriptor: "从风险评分到人工复核",
+        question: "数据库恢复后，同一条告警会生成两个案件吗？",
+        overview: [
+          "在本地回放的 10,000 笔交易中，每笔都得到一个评分。另一次故障演练里，我停掉 PostgreSQL，发送 21 条合成消息，其中一条重复。",
+        ],
+        contribution:
+          "我用 Kafka 串联评分与复核流程，并在数据库恢复后核对案件。20 条不同的告警各生成一个案件。这次本地演练验证了恢复后的去重逻辑。",
+        technologies: ["Kafka", "Spark", "PostgreSQL"],
+        links: [
+          {
+            id: "sentinel-github",
+            label: "查看回放与演练记录",
+            href: "https://github.com/kianbqh/sentinel-risk-platform",
+            external: true,
+          },
+        ],
+      },
+      {
+        id: "objective-testing",
+        title: "VAE 与扩散模型",
+        descriptor: "ECE 285 课程项目",
+        question: "模型能还原手写数字，为什么自己写出来的却是一片灰？",
+        overview: [
+          "在 MNIST 对照实验中，去掉 KL 项的 VAE 仍能重建输入，但从标准正态分布采样时，生成的数字变成了模糊的纹理。",
+        ],
+        contribution:
+          "我们分别检查重建图像和随机样本，再用独立实现的损失公式核对训练代码的输出和梯度。",
+        technologies: ["MNIST", "VAE", "DDPM"],
+        links: [
+          {
+            id: "objective-testing-github",
+            label: "查看实验记录",
+            href: "https://github.com/kianbqh/ece285-objective-testing",
             external: true,
           },
         ],
@@ -163,23 +203,23 @@ export const siteZh = {
     entries: [
       {
         id: "swu",
-        period: "2022.09 至 2026.07",
+        period: "2022 年 9 月至 2026 年 7 月",
         title: "西南大学",
         subtitle: "软件工程工学学士",
         body: "",
       },
       {
         id: "ucsd",
-        period: "入学时间待定",
+        period: "2026 年 9 月至今",
         title: "UC San Diego",
-        subtitle: "ECE 硕士项目，已获录取",
+        subtitle: "电气与计算机工程（ECE）硕士在读",
         body: "",
       },
     ],
   },
   now: {
     id: "now",
-    title: "最近在做什么",
+    title: "近况",
     body:
       "继续做实验、维护项目，也给日常生活写些小工具。",
     threads: [
@@ -197,7 +237,7 @@ export const siteZh = {
         id: "home-daily-diet",
         title: "home-daily-diet",
         body:
-          "给家里人用的饮食微信小程序。基础功能已经能用，语音输入和 LLM 辅助的菜谱录入还在开发。",
+          "我给家里做的点菜小程序。家人可以口述做法，检查 AI 整理的草稿后再存进家庭菜谱。",
         link: {
           id: "home-daily-diet-github",
           label: "查看 GitHub",

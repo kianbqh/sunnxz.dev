@@ -13,22 +13,8 @@ export default function EnglishRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="theme-dark">
+    <html lang="en">
       <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/images/hero-system-mobile.webp"
-          media="(max-width: 767px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/images/hero-system-desktop.webp"
-          media="(min-width: 768px)"
-          fetchPriority="high"
-        />
         <StructuredData content={siteEn} />
       </head>
       <body>

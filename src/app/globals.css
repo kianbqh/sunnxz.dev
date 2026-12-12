@@ -449,3 +449,9 @@ html[lang="en"] .project-heading h2 { max-width: 100%; font-size: clamp(1.7rem, 
     animation-iteration-count: 1 !important;
   }
 }
+
+.primary-nav .edition-switch { min-width: 44px; justify-content: center; }
+@media (max-width: 767px) {
+  .primary-nav .edition-switch { font-size: .8rem; }
+  .site-header .header-inner { gap: 6px; }
+}
