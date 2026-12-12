@@ -14,7 +14,7 @@ export const siteEn = {
   },
   identity: {
     name: "Kian",
-    role: "AI Research Engineer",
+    role: "AI Research & Engineering",
   },
   navigation: [
     { label: "Work", href: "#work" },
@@ -41,10 +41,10 @@ export const siteEn = {
   hero: {
     headline: "Between models and the real world",
     lede:
-      "I study LLM inference and evaluation, and build applications with models, agents, and backend services.",
+      "I’m an ECE master’s student at UC San Diego. I study how language models reason, when they use tools and where they fail.",
     principle: "Stay curious. Keep thinking.",
-    primaryCta: { label: "See my work", href: "#work" },
-    secondaryCta: { label: "Get in touch", href: "#contact" },
+    primaryCta: { label: "View work", href: "#work" },
+    secondaryCta: { label: "Contact me", href: "#contact" },
   },
   work: {
     id: "work",
@@ -63,17 +63,17 @@ export const siteEn = {
             src: "/images/nutriflow-mobile.webp",
             alt: "Meal preview and upload screen in the Nutri-flow mobile app",
           },
-          caption: "Food segmentation on the web, meal uploads on mobile. Open either image for the full screenshot.",
+          caption: "Two different meals show web segmentation and mobile upload. Open either image for the full screenshot.",
         },
         title: "Nutri-flow",
         descriptor: "From a meal photo to a working application",
         question:
           "What can you build once a model knows what is on the plate?",
         overview: [
-          "My capstone connects meal photos, food segmentation, nutrition retrieval, and user history to everyday meal suggestions. The full workflow runs on web and mobile.",
+          "My capstone connects meal photos, food segmentation, nutrition retrieval, and user history to everyday meal suggestions. It estimates portions from segmented regions. In one acceptance test, the model mistook part of a dinner for candy. The advice then told the diner to cut back on candy.",
         ],
         contribution:
-          "I built and deployed the full application. I trained a Swin Transformer segmentation model with learnable multiscale fusion on FoodSeg103, then connected the analysis pipeline with RabbitMQ and LangGraph.",
+          "I trained the model, built both clients and deployed the backend. RabbitMQ and LangGraph handle the asynchronous analysis.",
         technologies: [
           "Swin Transformer",
           "LangGraph",
@@ -86,6 +86,46 @@ export const siteEn = {
             id: "nutri-flow-github",
             label: "View on GitHub",
             href: "https://github.com/kianbqh/Nutri-flow",
+            external: true,
+          },
+        ],
+      },
+      {
+        id: "sentinel",
+        title: "Sentinel",
+        descriptor: "From risk scores to human review",
+        question: "Can one alert open two cases after a database outage?",
+        overview: [
+          "In a local replay, each of 10,000 transactions received one score. In a separate drill, I stopped PostgreSQL and sent 21 synthetic messages, including one repeat.",
+        ],
+        contribution:
+          "I connected scoring and review through Kafka and checked the cases after recovery. Each of the 20 distinct alerts opened exactly one case. This drill tested deduplication after a local outage.",
+        technologies: ["Kafka", "Spark", "PostgreSQL"],
+        links: [
+          {
+            id: "sentinel-github",
+            label: "View replay and drill records",
+            href: "https://github.com/kianbqh/sentinel-risk-platform",
+            external: true,
+          },
+        ],
+      },
+      {
+        id: "objective-testing",
+        title: "VAE and diffusion",
+        descriptor: "ECE 285 course project",
+        question: "Why can a model copy a digit but struggle to draw one from scratch?",
+        overview: [
+          "In a paired MNIST experiment, a VAE trained without the KL term still reconstructed its inputs. When we sampled from a standard normal prior, it produced blurry textures.",
+        ],
+        contribution:
+          "We compared reconstructions with fresh samples and independently implemented the loss formulas to check both values and gradients in the training code.",
+        technologies: ["MNIST", "VAE", "DDPM"],
+        links: [
+          {
+            id: "objective-testing-github",
+            label: "Explore the experiments",
+            href: "https://github.com/kianbqh/ece285-objective-testing",
             external: true,
           },
         ],
@@ -173,10 +213,10 @@ export const siteEn = {
       },
       {
         id: "ucsd",
-        period: "Enrollment date TBD",
+        period: "Sep 2026 to present",
         title: "University of California San Diego",
         subtitle:
-          "Admitted to the M.S. program in Electrical and Computer Engineering",
+          "M.S. student in Electrical and Computer Engineering",
         body: "",
       },
     ],
@@ -203,7 +243,7 @@ export const siteEn = {
         id: "home-daily-diet",
         title: "home-daily-diet",
         body:
-          "A diet-tracking WeChat Mini Program for my family. The core features are working; voice input and LLM-assisted recipe entry are still in development.",
+          "I built a WeChat Mini Program for my family to choose meals. We can dictate a recipe, edit the AI draft and save it to a shared cookbook.",
         link: {
           id: "home-daily-diet-github",
           label: "View on GitHub",

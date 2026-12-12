@@ -4,9 +4,22 @@ Kian 的双语个人网站，收录 AI 研究、工程项目和最近在做的�
 
 **[访问中文站](https://www.sunnxz.dev/)** · **[Read in English](https://www.sunnxz.dev/en/)**
 
-[![打开中文站。桌面把标题叠在金色粒子图旁，手机把标题和操作按钮放在图的上方。](docs/readme/responsive-home.webp)](https://www.sunnxz.dev/)
+[![新版中文主页，右侧可旋转蓝色三叶结](docs/readme/field-notes.webp)](https://www.sunnxz.dev/)
+
+## 2026 年 12 月 12 日 · 交互版
+
+首页用浅色排版并列展示项目与证据。拖动三维点云或用方向键旋转，Home 键复位。进入 [Sentinel 回放](https://www.sunnxz.dev/#work) 可以检查 PostgreSQL 停机和恢复期间的 Kafka 偏移量。在 [ECE 285 实验](https://www.sunnxz.dev/#research) 切换检查方法，比较 8 种人为植入的训练目标错误。两项演示均在本地读取公开记录的固定数值，原始数据链接在对应图表下方。
+
+导航栏可切换 [经典中文版](https://www.sunnxz.dev/classic/) 和 [经典英文版](https://www.sunnxz.dev/en/classic/)。两个设计共用一套项目、学籍与论文资料。动效开关和所在章节在切换时保留。
+
+<details>
+<summary>查看经典版截图与动效</summary>
+
+[![打开经典中文站。桌面把标题叠在金色粒子图旁，手机把标题和操作按钮放在图的上方。](docs/readme/responsive-home.webp)](https://www.sunnxz.dev/classic/)
 
 同一个首页，在桌面给主视觉留出横向空间，在手机上先读介绍，再往下看作品。两张图都截自动效暂停后的中文站。右上角的控件可以随时切换动效。[观看暂停操作（GIF，约 7 秒）](docs/readme/motion-control.gif)
+
+</details>
 
 ## 关于这个网站
 
@@ -44,7 +57,8 @@ pnpm preview
 | --- | --- |
 | [`src/content/site.zh.ts`](src/content/site.zh.ts) / [`site.en.ts`](src/content/site.en.ts) | 中英文页面内容、链接与元信息 |
 | [`src/content/types.ts`](src/content/types.ts) | 共享内容结构 |
-| [`src/components/PortfolioPage.tsx`](src/components/PortfolioPage.tsx) | 项目、研究与个人介绍的页面布局 |
+| [`src/components/Studio.tsx`](src/components/Studio.tsx) / [`studio.css`](src/components/studio.css) | 交互版的布局与样式 |
+| [`src/components/PortfolioPage.tsx`](src/components/PortfolioPage.tsx) | 经典版的布局 |
 | [`src/app/globals.css`](src/app/globals.css) | 全局样式与响应式布局 |
 | [`src/lib/motion-preference.ts`](src/lib/motion-preference.ts) | 系统动效偏好、用户开关与跨页面状态 |
 | [`public/images/`](public/images/) | 站点使用的视觉素材 |

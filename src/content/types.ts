@@ -6,7 +6,7 @@ export const sectionIds = [
   "contact",
 ] as const;
 
-export const projectIds = ["nutri-flow", "jet-pt", "psdiffusion"] as const;
+export const projectIds = ["nutri-flow", "sentinel", "objective-testing", "jet-pt", "psdiffusion"] as const;
 
 export type SectionId = (typeof sectionIds)[number];
 export type ProjectId = (typeof projectIds)[number];

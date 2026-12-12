@@ -123,7 +123,7 @@ for (const route of routes) {
     const reached: string[] = [];
 
     // Use sequential Tab only: no locator.focus() or scrollIntoView() shortcut.
-    for (let stop = 0; stop < 32 && reached.length < expected.length; stop += 1) {
+    for (let stop = 0; stop < 42 && reached.length < expected.length; stop += 1) {
       await page.keyboard.press("Tab");
       const href = await page.evaluate(() => document.activeElement?.getAttribute("href"));
       if (href && expected.includes(href) && !reached.includes(href)) {
@@ -229,6 +229,10 @@ for (const route of routes) {
       }
 
       if (route.path === "/") {
+        await expect(page.locator("h1")).toHaveAccessibleName("Kian");
+        expect(await page.locator("h1").evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+        await page.goto("/classic/");
+        await ready(page);
         await expect(page.locator("h1 .headline-phrase")).toHaveText(["让想法", "在现实中运行"]);
         const lines = await page.locator("h1 .headline-phrase").evaluateAll((phrases) =>
           phrases.map((phrase) => {

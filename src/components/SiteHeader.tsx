@@ -4,17 +4,37 @@ import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 import type { SiteContent } from "@/content/types";
-import { focusSection } from "@/lib/section-navigation";
+import { currentSection, focusSection } from "@/lib/section-navigation";
 
 import { LanguageSwitch } from "./LanguageSwitch";
 
 type SiteHeaderProps = {
   content: SiteContent;
   children?: ReactNode;
+  classic?: boolean;
 };
 
-export function SiteHeader({ content, children }: SiteHeaderProps) {
+export function SiteHeader({ content, children, classic = false }: SiteHeaderProps) {
   const menu = useRef<HTMLDetailsElement>(null);
+  const [section, setSection] = useState<string | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    function update() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setSection(currentSection());
+      });
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   // Before hydration, <summary> supplies its own native expanded semantics.
   const [expanded, setExpanded] = useState<boolean>();
 
@@ -100,6 +120,13 @@ export function SiteHeader({ content, children }: SiteHeaderProps) {
           aria-label={content.ui.homeLabel}
           onClick={onSectionClick}
         >
+          {!classic && (
+            <svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.7">
+              {[0, 60, 120].map((turn) => (
+                <ellipse key={turn} cx="20" cy="20" rx="18" ry="8.5" transform={`rotate(${turn} 20 20)`} />
+              ))}
+            </svg>
+          )}
           {content.identity.name}
         </a>
 
@@ -109,6 +136,7 @@ export function SiteHeader({ content, children }: SiteHeaderProps) {
               <a
                 key={item.href}
                 className="desktop-nav-link"
+                aria-current={section === item.href.slice(1) ? "location" : undefined}
                 href={item.href}
                 onClick={onSectionClick}
               >
@@ -116,7 +144,14 @@ export function SiteHeader({ content, children }: SiteHeaderProps) {
               </a>
             ))}
             <LanguageSwitch
-              href={content.languageSwitch.href}
+              className="edition-switch"
+              href={classic ? (content.locale === "zh" ? "/" : "/en/") : (content.locale === "zh" ? "/classic/" : "/en/classic/")}
+              hrefLang={content.lang}
+              label={classic ? (content.locale === "zh" ? "新版" : "New") : (content.locale === "zh" ? "旧版" : "Classic")}
+              ariaLabel={classic ? (content.locale === "zh" ? "查看新版" : "View new design") : (content.locale === "zh" ? "查看旧版" : "View classic design")}
+            />
+            <LanguageSwitch
+              href={content.languageSwitch.href + (classic ? "classic/" : "")}
               label={content.languageSwitch.label}
               ariaLabel={content.ui.languageLabel}
             />

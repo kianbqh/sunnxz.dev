@@ -6,8 +6,10 @@ import { sectionIds, type SectionId } from "@/content/types";
 import { currentSection } from "@/lib/section-navigation";
 
 type LanguageSwitchProps = {
-  href: "/" | "/en/";
-  label: "EN" | "中文";
+  href: string;
+  className?: string;
+  hrefLang?: string;
+  label: string;
   ariaLabel: string;
 };
 
@@ -15,6 +17,8 @@ export function LanguageSwitch({
   href,
   label,
   ariaLabel,
+  className = "language-switch",
+  hrefLang,
 }: LanguageSwitchProps) {
   const pendingFragment = useRef<SectionId | null>(null);
 
@@ -62,7 +66,7 @@ export function LanguageSwitch({
     }
 
     function onPointerDown(event: PointerEvent) {
-      if (!(event.target instanceof Element) || !event.target.closest(".language-switch")) {
+      if (!(event.target instanceof Element) || !event.target.closest(".language-switch, .edition-switch")) {
         clearPending();
       }
     }
@@ -99,9 +103,9 @@ export function LanguageSwitch({
 
   return (
     <a
-      className="language-switch"
+      className={className}
       href={href}
-      hrefLang={href === "/" ? "zh-CN" : "en"}
+      hrefLang={hrefLang ?? (href.startsWith("/en/") ? "en" : "zh-CN")}
       aria-label={ariaLabel}
       onFocus={preserveReadingPosition}
       onPointerDown={preserveReadingPosition}

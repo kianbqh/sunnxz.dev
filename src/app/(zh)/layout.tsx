@@ -13,22 +13,8 @@ export default function ChineseRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN" className="theme-dark">
+    <html lang="zh-CN">
       <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/images/hero-system-mobile.webp"
-          media="(max-width: 767px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/images/hero-system-desktop.webp"
-          media="(min-width: 768px)"
-          fetchPriority="high"
-        />
         <StructuredData content={siteZh} />
       </head>
       <body>
