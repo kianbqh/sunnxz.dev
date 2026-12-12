@@ -142,10 +142,14 @@
 }
 .source span { min-width: 0; }
 
-/* Before hydration, show the recorded backlog without inactive controls. */
+/* Keep fragment targets stationary when the controls become interactive. */
 :global(html:not([data-motion])) .bar button,
-:global(html:not([data-motion])) .steps { display: none; }
-:global(html:not([data-motion])) .bar { margin-bottom: 24px; }
+:global(html:not([data-motion])) .steps { visibility: hidden; }
+
+@media (scripting: none) {
+  .bar button, .steps { display: none; }
+  .bar { margin-bottom: 24px; }
+}
 
 @container (max-width: 390px) {
   .steps label span { display: none; }

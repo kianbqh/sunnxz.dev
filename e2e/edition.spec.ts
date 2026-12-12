@@ -48,3 +48,22 @@ for (const root of ["/", "/en/"]) {
     await expect(page).toHaveURL(new URL(root + "#research", page.url()).href);
   });
 }
+
+test("the replay reserves its space before hydration on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en/#research");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+  const shift = await page.locator("#research").evaluate(async (target) => {
+    await document.fonts.ready;
+    const root = document.documentElement;
+    const mode = root.dataset.motion;
+    const position = () => target.getBoundingClientRect().top + window.scrollY;
+    const hydrated = position();
+    delete root.dataset.motion;
+    const initial = position();
+    root.dataset.motion = mode;
+    return Math.abs(hydrated - initial);
+  });
+  expect(shift).toBeLessThan(1);
+});
