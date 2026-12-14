@@ -52,7 +52,7 @@ export function mountConstellation(canvas: HTMLCanvasElement, initial: Model, cy
   let frame = 0;
   let yaw = shape === "overview" ? .05 : 0;
   let pitch = shape === "overview" ? .03 : 0;
-  let drag: { id: number; x: number; y: number; yaw: number; pitch: number } | undefined;
+  let drag: { id: number; x: number; y: number; yaw: number; pitch: number; start: number; moved: boolean } | undefined;
   let start = performance.now();
   let duration = shape === "overview" ? 2450 : 0;
   let spread = 1;
@@ -139,12 +139,16 @@ export function mountConstellation(canvas: HTMLCanvasElement, initial: Model, cy
     if (!frame && !document.hidden) frame = requestAnimationFrame(draw);
   }
   function resize() {
+    drag = undefined;
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(1_550_000 / (w * h)));
     width = canvas.width = Math.round(w * ratio);
     height = canvas.height = Math.round(h * ratio);
-    scale = Math.min(width * (w < 700 ? .445 : .355), height * .69);
+    // Leave the upper and lower star rows clear on short mobile stages.
+    scale = w < 700
+      ? Math.min(width * .445, Math.max(width * .35, height * .375), height * .55)
+      : Math.min(width * .355, height * .69);
     pixels = new ImageData(width, height);
     background = starField(width, height);
     schedule();
@@ -161,15 +165,36 @@ export function mountConstellation(canvas: HTMLCanvasElement, initial: Model, cy
     spread = .8;
     schedule();
   }
+  // Pick against the rendered point cloud, excluding the stars baked into the
+  // background. A fingertip near an edge still counts as touching the model.
+  function touchesModel(x: number, y: number) {
+    if (!pixels || !background) return false;
+    const rect = canvas.getBoundingClientRect();
+    const u = (x - rect.left) * width / rect.width;
+    const v = (y - rect.top) * height / rect.height;
+    const radius = Math.ceil(16 * width / rect.width);
+    let hits = 0;
+    for (let j = Math.max(0, Math.floor(v) - radius); j < Math.min(height, v + radius); j++) {
+      for (let i = Math.max(0, Math.floor(u) - radius); i < Math.min(width, u + radius); i++) {
+        const offset = (j * width + i) * 4;
+        if (pixels.data[offset + 1] - background.data[offset + 1] > 32 && ++hits >= 5) return true;
+      }
+    }
+    return false;
+  }
   function down(event: PointerEvent) {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0) {
+      drag = undefined;
+      return;
+    }
     canvas.setPointerCapture(event.pointerId);
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch, start: event.timeStamp, moved: false };
   }
   function move(event: PointerEvent) {
     if (!drag || event.pointerId !== drag.id) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-    if (Math.hypot(dx, dy) < 3) return;
+    if (!drag.moved && Math.hypot(dx, dy) < 3) return;
+    drag.moved = true;
     duration = 0;
     yaw = drag.yaw + dx * 5 / canvas.clientWidth;
     pitch = clamp(drag.pitch - dy * 3 / canvas.clientHeight, -1.15, 1.15);
@@ -177,10 +202,10 @@ export function mountConstellation(canvas: HTMLCanvasElement, initial: Model, cy
   }
   function up(event: PointerEvent) {
     if (drag?.id !== event.pointerId) return;
-    if (event.type === "pointerup" && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) {
-      activate();
-    }
+    const tap = event.type === "pointerup" && !drag.moved && event.timeStamp - drag.start < 500
+      && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 3;
     drag = undefined;
+    if (tap && (event.pointerType === "mouse" || touchesModel(event.clientX, event.clientY))) activate();
   }
   function key(event: KeyboardEvent) {
     if (event.altKey || event.metaKey || event.ctrlKey) return;
@@ -203,6 +228,7 @@ export function mountConstellation(canvas: HTMLCanvasElement, initial: Model, cy
   canvas.addEventListener("pointerdown", down);
   canvas.addEventListener("pointermove", move);
   canvas.addEventListener("pointerup", up);
+  canvas.addEventListener("pointercancel", up);
   canvas.addEventListener("lostpointercapture", up);
   canvas.addEventListener("keydown", key);
   motion.addEventListener("change", schedule);
@@ -210,6 +236,7 @@ export function mountConstellation(canvas: HTMLCanvasElement, initial: Model, cy
   return {
     select(next: Model) {
       if (shape === next.shape && variant === next.variant) return;
+      drag = undefined;
       if (shape !== next.shape) {
         yaw = next.shape === "overview" ? .05 : 0;
         pitch = next.shape === "overview" ? .03 : 0;
@@ -228,6 +255,7 @@ export function mountConstellation(canvas: HTMLCanvasElement, initial: Model, cy
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("pointercancel", up);
       canvas.removeEventListener("lostpointercapture", up);
       canvas.removeEventListener("keydown", key);
       motion.removeEventListener("change", schedule);

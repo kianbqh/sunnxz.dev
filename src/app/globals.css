@@ -423,10 +423,10 @@ html[lang="en"] .project-heading h2 { font-size: min(8.8cqi, 2.75rem); }
   :root { --shell: 88%; --wide: 91%; --header-height: 72px; }
   .header-inner { grid-template-columns: auto 1fr auto; }
   .primary-nav { justify-content: center; }
+  .desktop-nav-link { min-width: 44px; }
 }
 @media (max-width: 959px) {
-  .primary-nav { gap: 18px; }
-  .primary-nav:lang(en) { gap: clamp(10px, 1.55vw, 16px); }
+  .primary-nav { gap: clamp(6px, 1vw, 10px); }
   .desktop-nav-link:lang(en) { font-size: .9rem; }
   .header-github, .header-divider { display: none; }
   .flagship-layout, .journal-layout { grid-template-columns: 1fr; gap: 32px; }
@@ -462,7 +462,10 @@ html[lang="en"] .project-heading h2 { font-size: min(8.8cqi, 2.75rem); }
     position: absolute;
     top: 100%;
     inset-inline: 0;
-    padding: 10px 6% 20px;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px 6% max(20px, env(safe-area-inset-bottom));
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     box-shadow: 0 14px 36px rgb(3 28 34 / 13%);
@@ -510,11 +513,16 @@ html[lang="en"] .project-heading h2 { font-size: min(8.8cqi, 2.75rem); }
   .not-found-page { padding-top: 24px; min-height: max(175vw, 700px, 100svh); }
   .not-found-content h1 { max-width: none; font-size: 9vw; }
 }
+@media (min-width: 440px) and (max-width: 767px) and (max-height: 380px) {
+  .mobile-menu-panel { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+  .mobile-menu-panel a { min-height: 44px; }
+}
 @media (max-width: 389px), (max-height: 720px) and (max-width: 767px) {
   .not-found-page { background-position-y: 10%; }
 }
 @media (max-width: 359px) {
   .research-figure { width: 18%; }
+  .contact-links .button { padding-inline: 10px; }
   .language-switch svg { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {

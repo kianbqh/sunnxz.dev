@@ -6,6 +6,19 @@ const routes = [
   { path: "/en/", lang: "en", name: "Kian", otherName: "Qihan Bao" },
 ] as const;
 
+test("a short mobile landscape menu keeps the contact link reachable", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile-chromium", "Short landscape viewport");
+  await page.setViewportSize({ width: 667, height: 280 });
+  await page.goto("/en/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", /on|off/);
+  await page.locator(".menu-toggle").tap();
+  const contact = page.locator('.mobile-menu-panel a[href="#contact"]');
+  await expect(contact).toBeInViewport({ ratio: 1 });
+  await contact.tap();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(page.locator(".mobile-menu-panel")).toBeHidden();
+});
+
 for (const route of routes) {
   test(`${route.lang} page renders its own content`, async ({ page }) => {
     await page.goto(route.path);

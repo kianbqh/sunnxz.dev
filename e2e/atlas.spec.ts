@@ -103,6 +103,45 @@ test("game preview switches between the dawn menu and overdrive screenshots", as
   }
 });
 
+test("mobile stars stay under the finger and turning the phone keeps the selected mode", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile-chromium", "Touch gestures and orientation changes");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const { map, canvas, choose } = await openMap(page, "/en/");
+  const stars = map.getByRole("group", { name: "Choose a project" }).getByRole("button");
+  const positions = () => stars.evaluateAll(nodes => nodes.map(node => {
+    const { x, y, width, height } = node.getBoundingClientRect();
+    return [Math.round(x + width / 2), Math.round(y + height / 2)];
+  }));
+  const initial = await positions();
+  await choose("Nutri-flow");
+  await map.getByRole("button", { name: "Ginger" }).tap();
+  expect(await positions()).toEqual(initial);
+  await choose("Starfall Circuit");
+  await expect(canvas).toHaveAttribute("data-painted", "starfall-circuit-0");
+  expect(await positions()).toEqual(initial);
+  const [x, y] = initial[5];
+  await page.touchscreen.tap(x, y);
+  const bounds = (await canvas.boundingBox())!;
+  const cx = bounds.x + bounds.width / 2;
+  const cy = bounds.y + bounds.height / 2;
+  await page.mouse.move(cx, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx + 50, cy);
+  await page.mouse.move(cx, cy);
+  await page.mouse.up();
+  await expect(map.getByRole("button", { name: "Cruise" })).toHaveAttribute("aria-pressed", "true");
+  const mode = map.getByRole("button", { name: "Overdrive" });
+  await mode.tap();
+  for (const [width, height] of [[844, 390], [568, 320], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await expect(mode).toHaveAttribute("aria-pressed", "true");
+    await expect(map.getByRole("link", { name: "Play game" })).toBeInViewport({ ratio: 1 });
+    await expect(map.getByRole("button", { name: "Close map" })).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => map.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  }
+  expect(await positions()).toEqual(initial);
+});
+
 test("map stays modal while the animated hero is pinned and unpinned", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-chromium", "Resize through the desktop motion breakpoint");
   await page.emulateMedia({ reducedMotion: "no-preference" });

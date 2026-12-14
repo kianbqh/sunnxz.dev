@@ -83,7 +83,8 @@ export function ProjectAtlas({ locale, projects, game }: Props) {
   const entries = [...projects, game];
   const current = entries[index];
   const id = current?.id ?? "overview";
-  const demo = current && (zh ? atlasZh : atlasEn)[current.id];
+  const demos = zh ? atlasZh : atlasEn;
+  const demo = current && demos[current.id];
   const evidence = id === "nutri-flow" || id === "sentinel" || id === "objective-testing";
 
   function select(value: number) {
@@ -198,7 +199,7 @@ export function ProjectAtlas({ locale, projects, game }: Props) {
                   <span>0{index + 1} <i>/</i> 0{entries.length}</span>
                   <button type="button" onClick={() => step(1)} aria-label={zh ? "下一个作品" : "Next project"}><ArrowRightIcon size={20} aria-hidden="true" /></button>
                 </div>
-                <div className={styles.preview} aria-live="polite" aria-atomic="true">
+                <div className={styles.preview} key={id} aria-live="polite" aria-atomic="true">
                   <h3>{current.title}</h3>
                   <p>{demo.details?.[variant - 1] ?? demo.description}</p>
                 </div>
@@ -218,10 +219,20 @@ export function ProjectAtlas({ locale, projects, game }: Props) {
               </div>
             </>
           ) : (
-            <p className={styles.hint}>
-              <ArrowsClockwiseIcon size={18} aria-hidden="true" />
-              {zh ? "拖动飞鲸旋转，点选星星探索作品" : "Drag to rotate. Select a star to explore."}
-            </p>
+            <>
+              <p className={styles.hint}>
+                <ArrowsClockwiseIcon size={18} aria-hidden="true" />
+                {zh ? "拖动飞鲸旋转，点选星星探索作品" : "Drag to rotate. Select a star to explore."}
+              </p>
+              <div className={styles.directory}>
+                {entries.map((item, i) => (
+                  <button type="button" key={item.id} onClick={() => select(i)}>
+                    <span>0{i + 1}</span>{demos[item.id].topic}
+                    <ArrowUpRightIcon size={15} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </dialog>, trigger.ownerDocument.body)}
