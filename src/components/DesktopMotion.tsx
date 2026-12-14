@@ -38,9 +38,8 @@ export function DesktopMotion() {
 
       if (!keyboardNavigation && !window.location.hash && window.scrollY < 80) {
         intro
-          .from(select("[data-hero-identity]"), { y: 14 }, 0)
-          .from(select("[data-hero-title]"), { y: 26, duration: 0.8 }, 0.1)
-          .from(select("[data-hero-copy]"), { y: 18 }, 0.2)
+          .from(select("[data-hero-title]"), { y: 12 }, 0)
+          .from(select("[data-hero-copy]"), { y: 10 }, 0.08)
           .play();
       }
 
@@ -70,7 +69,7 @@ export function DesktopMotion() {
           )
           .to(
             select("[data-hero-visual]"),
-            { scale: 1.055, xPercent: -3, ease: "none" },
+            { scale: 1.045, ease: "none" },
             0,
           );
       }

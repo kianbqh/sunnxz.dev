@@ -116,6 +116,7 @@ for (const route of routes) {
 
     const expected = [
       "https://github.com/kianbqh/Nutri-flow",
+      "https://github.com/kianbqh/sentinel-risk-platform",
       "https://doi.org/10.1117/12.3059122",
       "https://doi.org/10.1109/ICDSCA63855.2024.10859901",
       "mailto:kianbqh@gmail.com",
@@ -123,7 +124,7 @@ for (const route of routes) {
     const reached: string[] = [];
 
     // Use sequential Tab only: no locator.focus() or scrollIntoView() shortcut.
-    for (let stop = 0; stop < 42 && reached.length < expected.length; stop += 1) {
+    for (let stop = 0; stop < 48 && reached.length < expected.length; stop += 1) {
       await page.keyboard.press("Tab");
       const href = await page.evaluate(() => document.activeElement?.getAttribute("href"));
       if (href && expected.includes(href) && !reached.includes(href)) {
@@ -228,63 +229,66 @@ for (const route of routes) {
         await expect(action).toHaveCSS("white-space", "nowrap");
       }
 
-      if (route.path === "/") {
-        await expect(page.locator("h1")).toHaveAccessibleName("Kian");
-        expect(await page.locator("h1").evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-        await page.goto("/classic/");
-        await ready(page);
-        await expect(page.locator("h1 .headline-phrase")).toHaveText(["让想法", "在现实中运行"]);
-        const lines = await page.locator("h1 .headline-phrase").evaluateAll((phrases) =>
-          phrases.map((phrase) => {
-            const range = document.createRange();
-            range.selectNodeContents(phrase);
-            const tops = [...range.getClientRects()].map((rect) => rect.top);
-            return Math.max(...tops) - Math.min(...tops);
-          }),
-        );
-        expect(lines.every((spread) => spread < 1)).toBe(true);
-      }
+      const phrases = page.locator("h1 .headline-phrase");
+      await expect(phrases).toHaveText([
+        route.path === "/" ? "你好，我是" : "Hi, I’m",
+        "Kian",
+      ]);
+      const lines = await phrases.evaluateAll((elements) =>
+        elements.map((phrase) => {
+          const range = document.createRange();
+          range.selectNodeContents(phrase);
+          const tops = [...range.getClientRects()].map((rect) => rect.top);
+          return Math.max(...tops) - Math.min(...tops);
+        }),
+      );
+      expect(lines.every((spread) => spread < 1)).toBe(true);
     }
   });
 }
 
-test("motion pause stops drawing and pinning, persists across reload and language, and resumes", async ({
+test("motion follows system changes across languages and the canvas settles automatically", async ({
   page,
   isMobile,
 }) => {
-  test.skip(isMobile, "Desktop motion and persistent preference regression");
+  test.skip(isMobile, "Desktop motion and pinning regression");
+  const hero = page.locator('[data-particle-flow="hero"]');
+  const controls = page.locator("[data-motion-toggle], .motion-toggle, .research-toggle");
   await page.goto("/");
   await ready(page, true);
+  await expect(controls).toHaveCount(0);
+  await expect(hero).toHaveAttribute("data-motion-active", "true");
   const firstFrame = await canvasFingerprint(page);
   await expect.poll(() => canvasFingerprint(page)).not.toBe(firstFrame);
 
-  await page.locator(".motion-toggle").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
-  await expect(page.locator('[data-particle-flow="hero"]')).toHaveAttribute("data-motion-active", "false");
+  await expect(hero).toHaveAttribute("data-motion-active", "false");
   const pausedFrame = await canvasFingerprint(page);
   await afterFrames(page);
   expect(await canvasFingerprint(page)).toBe(pausedFrame);
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
-  await expect(page.locator(".motion-toggle")).toBeEnabled();
+  await expect(controls).toHaveCount(0);
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
   await page.locator(".language-switch").click();
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
-  await expect(page.locator(".motion-toggle")).toHaveAccessibleName("Enable motion");
+  await expect(controls).toHaveCount(0);
 
-  await page.locator(".motion-toggle").click();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await ready(page, true);
+  await expect(hero).toHaveAttribute("data-motion-active", "true");
   const resumedFrame = await canvasFingerprint(page);
   await expect.poll(() => canvasFingerprint(page)).not.toBe(resumedFrame);
 
-  // A live system preference change wins over an enabled site preference.
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
-  await expect(page.locator(".motion-toggle")).toBeDisabled();
-  await expect(page.locator(".pin-spacer")).toHaveCount(0);
+  await expect(hero).toHaveAttribute("data-motion-active", "false");
+  const settledFrame = await canvasFingerprint(page);
+  await afterFrames(page);
+  expect(await canvasFingerprint(page)).toBe(settledFrame);
+  await expect(page.locator(".pin-spacer")).toHaveCount(1);
 });
 
 test("English reconstruction stays whole at the narrow desktop breakpoint", async ({ page, isMobile }) => {

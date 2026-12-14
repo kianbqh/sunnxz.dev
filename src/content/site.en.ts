@@ -5,16 +5,16 @@ export const siteEn = {
   lang: "en",
   canonical: "https://www.sunnxz.dev/en/",
   metadata: {
-    title: "Kian | AI Research and Engineering",
+    title: "Kian | Personal site",
     description:
-      "Kian's personal site, featuring work in LLM inference and evaluation, scientific machine learning, generative models, and AI systems.",
+      "I’m Kian, an ECE master’s student at UC San Diego. My interests include RSI, post-training, and software systems. Here are my projects, papers, and experiments.",
     siteName: "Kian",
     imageAlt:
-      "Conceptual particle trajectories converging into a layered system",
+      "A traveler on the Pacific cliffs watches a humpback whale fly across the setting sun",
   },
   identity: {
     name: "Kian",
-    role: "AI Research & Engineering",
+    role: "ECE master’s student at UC San Diego",
   },
   navigation: [
     { label: "Work", href: "#work" },
@@ -33,24 +33,24 @@ export const siteEn = {
     homeLabel: "Back to top",
     languageLabel: "Switch to the Chinese page",
     problemLabel: "Question",
-    contributionLabel: "What I worked on",
+    contributionLabel: "Technical details",
     toolsLabel: "Technologies used",
     externalLabel: "Opens in a new tab",
     sideProjectLabel: "Side project",
   },
   hero: {
-    headline: "Between models and the real world",
-    lede:
-      "I’m an ECE master’s student at UC San Diego. I study how language models reason, when they use tools and where they fail.",
-    principle: "Stay curious. Keep thinking.",
-    primaryCta: { label: "View work", href: "#work" },
-    secondaryCta: { label: "Contact me", href: "#contact" },
+    greeting: "Hi, I’m",
+    lede: [
+      "I’m an ECE master’s student at UC San Diego. ",
+      "My interests include RSI, post-training, and software systems.",
+    ],
+    primaryCta: { label: "See my work", href: "#work" },
+    secondaryCta: { label: "Get in touch", href: "#contact" },
   },
   work: {
     id: "work",
     title: "Selected work",
-    intro:
-      "The projects I enjoy most start with a hard question and end with something I can test, use, or ship.",
+    intro: "Two software projects and two papers I published as a co-first author.",
     projects: [
       {
         id: "nutri-flow",
@@ -66,14 +66,14 @@ export const siteEn = {
           caption: "Two different meals show web segmentation and mobile upload. Open either image for the full screenshot.",
         },
         title: "Nutri-flow",
-        descriptor: "From a meal photo to a working application",
-        question:
-          "What can you build once a model knows what is on the plate?",
+        descriptor: "Capstone · Web and mobile",
+        question: "What can lunch tell you about dinner?",
         overview: [
-          "My capstone connects meal photos, food segmentation, nutrition retrieval, and user history to everyday meal suggestions. It estimates portions from segmented regions. In one acceptance test, the model mistook part of a dinner for candy. The advice then told the diner to cut back on candy.",
+          "Upload a photo and Nutri-flow identifies each food on your plate, looks up its nutritional value and uses your meal history to suggest what to eat next.",
+          "In one test, the model mistook part of a dinner for candy. Its advice was to eat less candy.",
         ],
         contribution:
-          "I trained the model, built both clients and deployed the backend. RabbitMQ and LangGraph handle the asynchronous analysis.",
+          "I built and deployed the full application. I trained a Swin Transformer segmentation model with learnable multiscale fusion on FoodSeg103, then connected the analysis pipeline with RabbitMQ and LangGraph.",
         technologies: [
           "Swin Transformer",
           "LangGraph",
@@ -99,12 +99,12 @@ export const siteEn = {
           "In a local replay, each of 10,000 transactions received one score. In a separate drill, I stopped PostgreSQL and sent 21 synthetic messages, including one repeat.",
         ],
         contribution:
-          "I connected scoring and review through Kafka and checked the cases after recovery. Each of the 20 distinct alerts opened exactly one case. This drill tested deduplication after a local outage.",
+          "I used Kafka to connect risk scoring to human review. After the database recovered, I checked the cases against the 21 messages. Each of the 20 distinct alerts opened one case, and the repeated message didn’t open another.",
         technologies: ["Kafka", "Spark", "PostgreSQL"],
         links: [
           {
             id: "sentinel-github",
-            label: "View replay and drill records",
+            label: "View drill records",
             href: "https://github.com/kianbqh/sentinel-risk-platform",
             external: true,
           },
@@ -133,7 +133,7 @@ export const siteEn = {
       {
         id: "jet-pt",
         title: "Jet pT reconstruction",
-        descriptor: "Machine learning in a simulated thermal background",
+        descriptor: "Particle physics · SPIE 2025",
         question:
           "Can machine learning improve jet pT reconstruction when the background is noisy?",
         overview: [
@@ -160,7 +160,7 @@ export const siteEn = {
       {
         id: "psdiffusion",
         title: "PSDiffusion",
-        descriptor: "LoRA portrait experiments in nine styles",
+        descriptor: "Portrait generation · IEEE ICDSCA 2024",
         question:
           "Can LoRA produce different portrait styles without retraining the full diffusion model?",
         overview: [
@@ -184,18 +184,17 @@ export const siteEn = {
   research: {
     id: "research",
     attitude: {
-      title: "Questions worth testing",
-      body:
-        "When one setting changes, why does the result move? I start with an evaluation plan, then record and compare each run.",
+      title: "Research notes",
+      body: "What happens when you change one setting?",
     },
     note: {
       id: "qwen-ttc",
       period: "Mar 2026 to Apr 2026",
-      title: "Qwen2.5: inference budgets and math reasoning",
+      title: "Does more inference compute help Qwen2.5 solve math problems?",
       body:
-        "With a PhD student at a German university, I explored Qwen2.5 sampling on MATH and AIME 2024. I ran the cluster jobs with Slurm and compared inference budgets.",
+        "I worked with a PhD student at a German university to compare how Qwen2.5 solved problems from MATH and AIME 2024 under different inference budgets. I ran the cluster jobs with Slurm.",
       findings: [
-        "This was a small-sample exploration, without a stable conclusion yet.",
+        "The sample was too small to draw a firm conclusion.",
       ],
     },
   },
@@ -217,33 +216,25 @@ export const siteEn = {
         title: "University of California San Diego",
         subtitle:
           "M.S. student in Electrical and Computer Engineering",
-        body: "",
+        body: "Machine Learning and Data Science Track",
       },
     ],
   },
   now: {
     id: "now",
-    title: "What I'm working on",
-    body:
-      "More experiments, ongoing projects, and small tools for everyday life.",
+    title: "What I’m working on",
+    body: "I’ve been running failure drills on backend services and building a meal planner for my family.",
     threads: [
       {
-        id: "llm-inference",
-        title: "LLM inference and evaluation",
-        body:
-          "Exploring test-time compute, sampling strategies, and evaluation design to compare how different settings perform.",
-      },
-      {
         id: "systems",
-        title: "Models in applications",
-        body:
-          "Working through service boundaries, asynchronous jobs, and failure recovery to keep model-powered applications running reliably.",
+        title: "Recovery and idempotency",
+        body: "I send a batch of messages while the database is offline, deliberately sending one twice. After recovery, I check each record for missing or duplicate writes.",
       },
       {
         id: "home-daily-diet",
         title: "home-daily-diet",
         body:
-          "I built a WeChat Mini Program for my family to choose meals. We can dictate a recipe, edit the AI draft and save it to a shared cookbook.",
+          "In this WeChat Mini Program, my family can dictate a recipe, review the AI-generated draft, and save it to a shared cookbook.",
         link: {
           id: "home-daily-diet-github",
           label: "View on GitHub",
@@ -257,7 +248,7 @@ export const siteEn = {
     id: "starfall-circuit",
     title: "Starfall Circuit",
     body:
-      "A six-minute space roguelite about collecting upgrades, surviving enemy waves, and reaching the final encounter.",
+      "In my space roguelite, you can now earn three Overdrive points per run on top of regular upgrades. Dash through enemy fire to trigger Overdrive, then keep firing faster or press Q to trade the remaining boost for a Starburst that clears nearby bullets.",
     link: {
       id: "starfall-live",
       label: "Enter Starfall Circuit",
@@ -268,8 +259,7 @@ export const siteEn = {
   contact: {
     id: "contact",
     title: "Let's talk",
-    body:
-      "I'm always happy to talk about LLM inference and evaluation, applied machine learning, agent systems, or systems engineering.",
+    body: "Have a project in mind, an idea to share or just want to say hi? I’d love to hear from you.",
     links: [
       {
         id: "email",

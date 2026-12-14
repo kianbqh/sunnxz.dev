@@ -1,42 +1,38 @@
 "use client";
 
-import { ListIcon, XIcon } from "@phosphor-icons/react";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { GithubLogoIcon, ListIcon, XIcon } from "@phosphor-icons/react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 import type { SiteContent } from "@/content/types";
 import { currentSection, focusSection } from "@/lib/section-navigation";
 
 import { LanguageSwitch } from "./LanguageSwitch";
+import { ThemeToggle } from "./ThemeToggle";
 
-type SiteHeaderProps = {
-  content: SiteContent;
-  children?: ReactNode;
-  classic?: boolean;
-};
-
-export function SiteHeader({ content, children, classic = false }: SiteHeaderProps) {
+export function SiteHeader({ content, classic = false }: { content: SiteContent; classic?: boolean }) {
   const menu = useRef<HTMLDetailsElement>(null);
-  const [section, setSection] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("#top");
+  const github = content.contact.links.find((link) => link.id === "github");
+  const zh = content.locale === "zh";
+  const root = zh ? "/" : "/en/";
+  // Before hydration, <summary> supplies its own native expanded semantics.
+  const [expanded, setExpanded] = useState<boolean>();
+
   useEffect(() => {
-    let frame = 0;
     function update() {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setSection(currentSection());
-      });
+      setScrolled(window.scrollY > 16);
+      setActive(`#${currentSection() ?? "top"}`);
     }
+
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
-      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
   }, []);
-  // Before hydration, <summary> supplies its own native expanded semantics.
-  const [expanded, setExpanded] = useState<boolean>();
 
   useEffect(() => {
     const disclosure = menu.current;
@@ -112,7 +108,7 @@ export function SiteHeader({ content, children, classic = false }: SiteHeaderPro
   }
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled}>
       <div className="shell header-inner">
         <a
           className="wordmark"
@@ -120,44 +116,51 @@ export function SiteHeader({ content, children, classic = false }: SiteHeaderPro
           aria-label={content.ui.homeLabel}
           onClick={onSectionClick}
         >
-          {!classic && (
-            <svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.7">
-              {[0, 60, 120].map((turn) => (
-                <ellipse key={turn} cx="20" cy="20" rx="18" ry="8.5" transform={`rotate(${turn} 20 20)`} />
-              ))}
-            </svg>
-          )}
+          <svg aria-hidden="true" viewBox="0 0 48 42" width="42" height="38">
+            <path d="M7 23a17 17 0 0 1 34 0" fill="var(--sun)" />
+            <path d="M3 26q5-3 10 0t10 0 10 0 11 0M9 33q4-3 9 0t10 0 10 0" stroke="currentColor" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+          </svg>
           {content.identity.name}
         </a>
 
-        <div className="header-controls">
-          <nav className="primary-nav" aria-label={content.ui.menuLabel}>
-            {content.navigation.map((item) => (
-              <a
-                key={item.href}
-                className="desktop-nav-link"
-                aria-current={section === item.href.slice(1) ? "location" : undefined}
-                href={item.href}
-                onClick={onSectionClick}
-              >
-                {item.label}
-              </a>
-            ))}
-            <LanguageSwitch
-              className="edition-switch"
-              href={classic ? (content.locale === "zh" ? "/" : "/en/") : (content.locale === "zh" ? "/classic/" : "/en/classic/")}
-              hrefLang={content.lang}
-              label={classic ? (content.locale === "zh" ? "新版" : "New") : (content.locale === "zh" ? "旧版" : "Classic")}
-              ariaLabel={classic ? (content.locale === "zh" ? "查看新版" : "View new design") : (content.locale === "zh" ? "查看旧版" : "View classic design")}
-            />
-            <LanguageSwitch
-              href={content.languageSwitch.href + (classic ? "classic/" : "")}
-              label={content.languageSwitch.label}
-              ariaLabel={content.ui.languageLabel}
-            />
-          </nav>
+        <nav className="primary-nav" aria-label={content.ui.menuLabel}>
+          {[
+            { label: content.locale === "zh" ? "首页" : "Home", href: "#top" },
+            ...content.navigation,
+          ].map((item) => (
+            <a
+              key={item.href}
+              className="desktop-nav-link"
+              href={item.href}
+              aria-current={active === item.href ? "location" : undefined}
+              onClick={onSectionClick}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-          {children}
+        <div className="header-controls">
+          {github && (
+            <a className="header-github icon-control" href={github.href} target="_blank" rel="noreferrer"
+              aria-label={`${github.label} (${content.ui.externalLabel})`}>
+              <GithubLogoIcon weight="fill" size={23} aria-hidden="true" />
+            </a>
+          )}
+          <span className="header-divider" aria-hidden="true" />
+          <LanguageSwitch
+            className="edition-switch"
+            href={classic ? root : root + "classic/"}
+            hrefLang={content.lang}
+            label={classic ? (zh ? "新版" : "New") : (zh ? "经典" : "Classic")}
+            ariaLabel={classic ? (zh ? "查看新版" : "View new design") : (zh ? "查看经典版" : "View classic design")}
+          />
+          <LanguageSwitch
+            href={content.languageSwitch.href + (classic ? "classic/" : "")}
+            label={content.languageSwitch.label}
+            ariaLabel={content.ui.languageLabel}
+          />
+          {!classic && <ThemeToggle locale={content.locale} />}
 
           <details
             className="mobile-menu"
@@ -187,7 +190,8 @@ export function SiteHeader({ content, children, classic = false }: SiteHeaderPro
               aria-label={content.ui.menuLabel}
             >
               {content.navigation.map((item) => (
-                <a key={item.href} href={item.href} onClick={onSectionClick}>
+                <a key={item.href} href={item.href} onClick={onSectionClick}
+                  aria-current={active === item.href ? "location" : undefined}>
                   {item.label}
                 </a>
               ))}

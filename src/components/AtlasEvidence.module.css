@@ -1,0 +1,29 @@
+.frame {
+  position: absolute;
+  inset: 21% 18%;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+  container-type: size;
+}
+.sky {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: .72;
+  mask-image: radial-gradient(ellipse, #000 10%, transparent 82%);
+}
+.frame[data-evidence="nutri-flow"] { inset: 14% 17%; }
+@media (max-width: 869px) {
+  .frame { inset: 27% 5%; }
+  .frame[data-evidence="nutri-flow"] { inset: 19% 9%; }
+}
+@media (max-width: 600px) {
+  .frame[data-evidence="nutri-flow"] { inset: 25% 9%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame > * { animation: focus .3s ease-out; }
+  @keyframes focus { from { opacity: .3; transform: translateY(5px); } }
+}

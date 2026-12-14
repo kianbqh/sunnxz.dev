@@ -1,32 +1,33 @@
 # sunnxz.dev
 
-Kian 的双语个人网站，收录 AI 研究、工程项目和最近在做的事。用项目案例、研究记录与交互视觉，介绍工作本身和背后的思考。
+Kian 的双语个人网站，收录软件项目、机器学习实验和最近在做的事。
 
 **[访问中文站](https://www.sunnxz.dev/)** · **[Read in English](https://www.sunnxz.dev/en/)**
 
-[![新版中文主页，右侧可旋转蓝色三叶结](docs/readme/field-notes.webp)](https://www.sunnxz.dev/)
+[![中文主页，一头座头鲸从海上的落日前飞过](docs/readme/coast.webp)](https://www.sunnxz.dev/)
 
-## 2026 年 12 月 12 日 · 交互版
+## 飞鲸与海岸
 
-首页用浅色排版并列展示项目与证据。拖动三维点云或用方向键旋转，Home 键复位。进入 [Sentinel 回放](https://www.sunnxz.dev/#work) 可以检查 PostgreSQL 停机和恢复期间的 Kafka 偏移量。在 [ECE 285 实验](https://www.sunnxz.dev/#research) 切换检查方法，比较 8 种人为植入的训练目标错误。两项演示均在本地读取公开记录的固定数值，原始数据链接在对应图表下方。
+首屏可以在落日和极光之间切换。移动鼠标或轻触星空可以画出短暂的星座。桌面和手机各自使用独立的构图。教育经历里的海岸随首屏一起变换日夜。
 
-导航栏可切换 [经典中文版](https://www.sunnxz.dev/classic/) 和 [经典英文版](https://www.sunnxz.dev/en/classic/)。两个设计共用一套项目、学籍与论文资料。动效开关和所在章节在切换时保留。
+点击飞鲸或「探索作品星图」打开总览。点选星星可以在餐盘示意图中点选食材、回放数据库恢复后的消息去重，或对比同一种子下的 DDPM 样本。喷注、人像和《星烬回路》的飞船是可旋转的三维示意模型。用鼠标或手指拖动，也可以用方向键旋转，按 Home 复位，按 Esc 返回主页。模型在打开星图后按需加载。
 
-<details>
-<summary>查看经典版截图与动效</summary>
+![作品星图中的座头鲸和六颗项目星](docs/readme/atlas.webp)
 
-[![打开经典中文站。桌面把标题叠在金色粒子图旁，手机把标题和操作按钮放在图的上方。](docs/readme/responsive-home.webp)](https://www.sunnxz.dev/classic/)
+[《星烬回路》](https://play.sunnxz.dev/)的展示区提供晨弧首页与超频实战两张截图。星图里的飞船可切换巡航、超频与星爆三种状态。
 
-同一个首页，在桌面给主视觉留出横向空间，在手机上先读介绍，再往下看作品。两张图都截自动效暂停后的中文站。右上角的控件可以随时切换动效。[观看暂停操作（GIF，约 7 秒）](docs/readme/motion-control.gif)
+导航栏保留了[经典中文版](https://www.sunnxz.dev/classic/)和[经典英文版](https://www.sunnxz.dev/en/classic/)的入口。切换语言或版本时会保留当前章节。
 
-</details>
+在 [Sentinel 回放](https://www.sunnxz.dev/#work) 中，可以检查 PostgreSQL 停机和恢复期间的 Kafka 偏移量。在 [ECE 285 实验](https://www.sunnxz.dev/#research) 中，可以切换检查方法，比较 8 种人为植入的训练目标错误。两项演示均使用公开记录中的固定数值，原始数据链接在对应图表下方。
+
+[近况](https://www.sunnxz.dev/#now)中的三维点云可拖动或用方向键旋转，按 Home 键复位。
 
 ## 关于这个网站
 
 - **双语内容**：中文位于 `/`，英文位于 `/en/`，共用页面结构，各自维护文案与元信息。
 - **项目与研究**：通过案例、界面图片和外部资料，串联做过的项目与正在探索的问题。
 - **响应式布局**：针对手机、平板和桌面组织不同的阅读节奏。
-- **可控制的动效**：使用 GSAP 呈现滚动与页面动效，支持手动暂停，并遵循系统的减少动态效果设置。
+- **动效**遵循系统的减少动态效果设置。粒子进入视野后短暂播放，随后自动淡出。
 - **静态部署**：构建生成完整的静态站点，适合部署到 Cloudflare Pages 等静态托管服务。
 
 ## 本地运行
@@ -57,14 +58,19 @@ pnpm preview
 | --- | --- |
 | [`src/content/site.zh.ts`](src/content/site.zh.ts) / [`site.en.ts`](src/content/site.en.ts) | 中英文页面内容、链接与元信息 |
 | [`src/content/types.ts`](src/content/types.ts) | 共享内容结构 |
-| [`src/components/Studio.tsx`](src/components/Studio.tsx) / [`studio.css`](src/components/studio.css) | 交互版的布局与样式 |
-| [`src/components/PortfolioPage.tsx`](src/components/PortfolioPage.tsx) | 经典版的布局 |
+| [`src/components/PortfolioPage.tsx`](src/components/PortfolioPage.tsx) | 飞鲸与海岸版的布局 |
+| [`src/components/MeteorSky.tsx`](src/components/MeteorSky.tsx) / [`sky.css`](src/app/sky.css) | 首屏流星、星座、鲸鱼水滴与响应式构图 |
+| [`ProjectAtlas.tsx`](src/components/ProjectAtlas.tsx) / [`constellation.ts`](src/lib/constellation.ts) / [`whale-geometry.ts`](src/lib/whale-geometry.ts) | 作品星图、点云投影和座头鲸表面采样 |
+| [`AtlasEvidence.tsx`](src/components/AtlasEvidence.tsx) / [`QueueScene.tsx`](src/components/QueueScene.tsx) | 餐图交互、消息去重演示与 DDPM 实验对照 |
+| [`atlas-jets.ts`](src/lib/atlas-jets.ts) / [`atlas-portrait.ts`](src/lib/atlas-portrait.ts) / [`atlas-ship.ts`](src/lib/atlas-ship.ts) | 喷注、人像与飞船的三维模型 |
+| [`assets/whale-art.md`](assets/whale-art.md) | 飞鲸插画的构图说明及原始提示词 |
+| [`src/components/ClassicPage.tsx`](src/components/ClassicPage.tsx) / [`classic.css`](src/components/classic.css) | 经典版的布局与样式 |
 | [`src/app/globals.css`](src/app/globals.css) | 全局样式与响应式布局 |
-| [`src/lib/motion-preference.ts`](src/lib/motion-preference.ts) | 系统动效偏好、用户开关与跨页面状态 |
+| [`src/lib/motion-preference.ts`](src/lib/motion-preference.ts) | 读取并监听系统动效偏好 |
 | [`public/images/`](public/images/) | 站点使用的视觉素材 |
 | [`next.config.ts`](next.config.ts) | 静态导出与路径配置 |
 
-如果参考这个项目搭建自己的网站，可以先修改两份内容文件，再替换图片与样式。动效会在浏览器确认系统偏好和用户设置后启用，服务端输出与首次加载保持静态，避免首次渲染时突然播放动画。
+如果参考这个项目搭建自己的网站，可以先修改两份内容文件，再替换图片与样式。动效会在浏览器确认系统偏好后启用。
 
 ## 检查
 

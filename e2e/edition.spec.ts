@@ -1,5 +1,13 @@
 import { expect, test } from "@playwright/test";
 
+test("the classic edition keeps the incoming section before hydration", async ({ page }) => {
+  await page.route("**/_next/**/*.js*", (route) => route.abort());
+  await page.goto("/classic/#research");
+  await expect(page.locator("html")).not.toHaveAttribute("data-motion");
+  await page.locator(".edition-switch").click();
+  await expect(page).toHaveURL("/#research");
+});
+
 for (const root of ["/", "/en/"]) {
   test(root + " replays recorded offsets, resets and compares objectives", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -25,7 +33,7 @@ for (const root of ["/", "/en/"]) {
     }
   });
 
-  test(root + " lets visitors turn a paused model and compare designs", async ({ page }) => {
+  test(root + " lets visitors rotate a model and compare designs", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(root);
     const canvas = page.locator(".artboard canvas[data-painted]");

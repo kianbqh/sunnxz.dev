@@ -1,0 +1,91 @@
+.figure {
+  width: min(100%, 300px);
+  margin: clamp(16px, 2vw, 28px) 0 0;
+}
+
+.board {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.4;
+  background: var(--mist);
+}
+
+.orbit, .board canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.orbit {
+  color: color-mix(in srgb, var(--teal) 35%, transparent);
+  stroke-width: 1.6;
+  pointer-events: none;
+}
+
+.board canvas[data-painted] {
+  cursor: grab;
+  touch-action: pan-y;
+  filter: hue-rotate(154deg) brightness(1.55) saturate(.95);
+}
+
+.board canvas[data-painted]:active { cursor: grabbing; }
+.board canvas:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.board canvas:not([data-painted]) {
+  background: url("/images/trefoil.webp") center/contain no-repeat;
+  mix-blend-mode: screen;
+  filter: invert(1);
+}
+
+:global([data-theme="night"]) .board canvas[data-painted] {
+  filter: hue-rotate(-16deg) brightness(1.25);
+}
+:global([data-theme="night"]) .board canvas:not([data-painted]) {
+  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.selector {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  width: min(100%, 226px);
+  margin: 6px auto 0;
+  color: var(--ink);
+  font-size: .9rem;
+  text-align: center;
+}
+
+.selector small {
+  display: block;
+  color: var(--muted);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.selector button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--teal) 45%, transparent);
+  color: var(--teal);
+}
+
+.selector button:hover { color: var(--paper); background: var(--teal); }
+.selector button:disabled, .hint[aria-hidden="true"] { visibility: hidden; }
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+@media (max-width: 959px) {
+  .figure { margin-inline: auto; }
+}

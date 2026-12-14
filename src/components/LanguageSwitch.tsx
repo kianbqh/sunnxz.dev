@@ -1,5 +1,6 @@
 "use client";
 
+import { GlobeSimpleIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, type SyntheticEvent } from "react";
 
 import { sectionIds, type SectionId } from "@/content/types";
@@ -111,6 +112,7 @@ export function LanguageSwitch({
       onPointerDown={preserveReadingPosition}
       onClick={preserveReadingPosition}
     >
+      {className === "language-switch" && <GlobeSimpleIcon size={20} aria-hidden="true" />}
       {label}
     </a>
   );

@@ -1,3 +1,4 @@
+import { ThemeScript } from "@/components/ThemeScript";
 import { NotFoundContent } from "@/components/NotFoundContent";
 
 import "./globals.css";
@@ -7,7 +8,8 @@ import "./globals.css";
 
 export default function GlobalNotFound() {
   return (
-    <html lang="zh-CN" className="theme-dark">
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head><ThemeScript /></head>
       <body>
         <NotFoundContent />
       </body>

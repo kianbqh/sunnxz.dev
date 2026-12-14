@@ -8,9 +8,15 @@ const source = path.join(root, "assets", "source");
 const output = path.join(root, "public", "images");
 
 const jobs = [
-  ["hero-system-desktop.png", "hero-system-desktop.webp", 84],
-  ["hero-system-mobile.png", "hero-system-mobile.webp", 84, 640],
-  ["research-system.png", "research-system.webp", 82],
+  ["whale-dusk.png", "coast-day.webp", 89],
+  ["whale-moon.png", "coast-night.webp", 89],
+  ["whale-dusk-mobile.png", "coast-day-mobile.webp", 85, 840],
+  ["whale-moon-mobile.png", "coast-night-mobile.webp", 85, 840],
+  ["coast-day.png", "la-jolla-day.webp", 84, 1250],
+  ["coast-night.png", "la-jolla-night.webp", 84, 1250],
+  ["pier-sunset.png", "pier-sunset.webp", 85],
+  ["jet-pt.png", "jet-pt.webp", 83, 1080],
+  ["psdiffusion.png", "psdiffusion.webp", 83, 1080],
   ["starfall-circuit.png", "starfall-circuit.webp", 84],
   ["starfall-gameplay.png", "starfall-gameplay.webp", 84],
 ];
@@ -27,7 +33,7 @@ await Promise.all(
   }),
 );
 
-await sharp(path.join(source, "hero-system-desktop.png"))
+await sharp(path.join(source, "whale-dusk.png"))
   .resize(1200, 630, { fit: "cover", position: "centre" })
   .jpeg({ quality: 88, mozjpeg: true })
-  .toFile(path.join(output, "og-system.jpg"));
+  .toFile(path.join(output, "og-coast.jpg"));

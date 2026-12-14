@@ -1,0 +1,21 @@
+.eclipse::view-transition {
+  pointer-events: none;
+}
+
+/* There is one snapshot pair. CSS Modules would scope the literal name "root". */
+.eclipse::view-transition-old(*),
+.eclipse::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eclipse::view-transition-new(*) {
+    animation: reveal 720ms cubic-bezier(.52, .08, .18, 1) both;
+  }
+}
+
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--eclipse-origin)); }
+  to { clip-path: circle(var(--eclipse-radius) at var(--eclipse-origin)); }
+}

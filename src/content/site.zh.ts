@@ -5,15 +5,15 @@ export const siteZh = {
   lang: "zh-CN",
   canonical: "https://www.sunnxz.dev/",
   metadata: {
-    title: "Kian | AI 研究与工程",
+    title: "Kian | 个人主页",
     description:
-      "Kian 的个人主页，记录我在 LLM 推理与评测、科学机器学习和 AI 系统上的项目与实验。",
+      "我是 Kian，在 UC San Diego 攻读电气与计算机工程硕士学位，对 RSI、后训练和软件系统感兴趣。这里收录了我的项目、论文和实验记录。",
     siteName: "Kian",
-    imageAlt: "由粒子轨迹组成的抽象系统图",
+    imageAlt: "海岸边的旅人仰望一头飞过落日的座头鲸",
   },
   identity: {
     name: "Kian",
-    role: "AI 研究与工程",
+    role: "UC San Diego 电气与计算机工程硕士在读",
   },
   navigation: [
     { label: "作品", href: "#work" },
@@ -32,23 +32,24 @@ export const siteZh = {
     homeLabel: "返回页面顶部",
     languageLabel: "切换到英文页面",
     problemLabel: "问题",
-    contributionLabel: "我做的部分",
+    contributionLabel: "技术细节",
     toolsLabel: "用到的技术",
     externalLabel: "在新标签页打开",
     sideProjectLabel: "业余项目",
   },
   hero: {
-    headline: "让想法在现实中运行",
-    lede:
-      "我在 UC San Diego 攻读 ECE 硕士。我研究大模型如何推理、何时调用工具，以及怎样发现它们犯的错。",
-    principle: "保持好奇，保持思考。",
-    primaryCta: { label: "查看项目", href: "#work" },
+    greeting: "你好，我是",
+    lede: [
+      "我在 UC San Diego 攻读 ECE 硕士学位，",
+      "对 RSI、后训练和软件系统感兴趣。",
+    ],
+    primaryCta: { label: "看看作品", href: "#work" },
     secondaryCta: { label: "联系我", href: "#contact" },
   },
   work: {
     id: "work",
-    title: "精选项目",
-    intro: "我喜欢顺着一个问题往下做，直到实验有了结果，代码也有了去处。",
+    title: "精选作品",
+    intro: "两个软件项目，以及两篇我以共同第一作者身份发表的论文。",
     projects: [
       {
         id: "nutri-flow",
@@ -64,13 +65,14 @@ export const siteZh = {
           caption: "两张截图来自不同餐次，分别展示 Web 端分割与移动端上传。点击可查看完整截图。",
         },
         title: "Nutri-flow",
-        descriptor: "从一张餐图到一套完整应用",
-        question: "识别出餐盘里的食物之后，接下来还能做什么？",
+        descriptor: "毕业设计 · Web 与移动应用",
+        question: "拍下这一餐，下一餐吃什么？",
         overview: [
-          "我的毕业设计：从餐图上传、食物分割到营养检索，再结合用户记录生成饮食建议。系统根据分割区域估算份量。一次验收实测中，模型把部分晚餐误判为糖果，生成的建议也跟着提醒用户少吃糖果。",
+          "上传照片后，Nutri-flow 会在图中标出每种食物，查找营养信息，再结合以往的饮食记录给出建议。",
+          "有次验收，模型把晚餐里的一样食物认成了糖果，给出的建议也跟着变成了「少吃糖果」。",
         ],
         contribution:
-          "我独立完成模型训练、前后端与部署，用 RabbitMQ 和 LangGraph 串联异步分析。",
+          "我独立完成了模型训练、前后端开发和部署。食物分割模型在 FoodSeg103 上训练，学习融合 Swin Transformer 提取的多尺度特征。餐图上传后，RabbitMQ 和 LangGraph 串起后续的异步分析流程。",
         technologies: [
           "Swin Transformer",
           "LangGraph",
@@ -96,7 +98,7 @@ export const siteZh = {
           "在本地回放的 10,000 笔交易中，每笔都得到一个评分。另一次故障演练里，我停掉 PostgreSQL，发送 21 条合成消息，其中一条重复。",
         ],
         contribution:
-          "我用 Kafka 串联评分与复核流程，并在数据库恢复后核对案件。20 条不同的告警各生成一个案件。这次本地演练验证了恢复后的去重逻辑。",
+          "我用 Kafka 连接风险评分和人工复核两个环节。数据库恢复后，我核对了建案记录。20 条不同的告警各生成了一个案件，重复的那条没有再次建案。",
         technologies: ["Kafka", "Spark", "PostgreSQL"],
         links: [
           {
@@ -130,7 +132,7 @@ export const siteZh = {
       {
         id: "jet-pt",
         title: "喷注 pT 重建",
-        descriptor: "高背景环境下的喷注 pT 重建",
+        descriptor: "粒子物理 · SPIE 2025",
         question:
           "热背景噪声很强时，机器学习能不能把喷注 pT 重建得更准？",
         overview: [
@@ -157,7 +159,7 @@ export const siteZh = {
       {
         id: "psdiffusion",
         title: "PSDiffusion",
-        descriptor: "九种风格的 LoRA 人像实验",
+        descriptor: "人像生成 · IEEE ICDSCA 2024",
         question:
           "不重新训练整个扩散模型，能不能用 LoRA 生成不同的人像风格？",
         overview: [
@@ -181,24 +183,23 @@ export const siteZh = {
   research: {
     id: "research",
     attitude: {
-      title: "用实验回答问题",
-      body:
-        "改变一个设置，结果为什么会变？我习惯先明确评测方式，再逐轮记录和比较。",
+      title: "研究笔记",
+      body: "改一个设置，看看模型的表现会怎么变。",
     },
     note: {
       id: "qwen-ttc",
       period: "2026.03 至 2026.04",
-      title: "Qwen2.5：推理预算与解题表现",
+      title: "给 Qwen2.5 更多推理预算，数学题就能答得更好吗？",
       body:
-        "和一位德国高校的博士生合作，在 MATH 与 AIME 2024 上探索 Qwen2.5 的采样表现。我用 Slurm 运行集群任务，比较不同推理预算。",
+        "我和一位德国高校的博士生合作，用 Slurm 在集群上运行 Qwen2.5，比较不同推理预算下模型在 MATH 和 AIME 2024 上的解题表现。",
       findings: [
-        "这轮探索样本较少，尚未形成稳定结论。",
+        "那次实验的样本量较小，结果不足以得出稳定结论。",
       ],
     },
   },
   journey: {
     id: "journey",
-    title: "教育",
+    title: "教育经历",
     intro: "",
     entries: [
       {
@@ -213,31 +214,25 @@ export const siteZh = {
         period: "2026 年 9 月至今",
         title: "UC San Diego",
         subtitle: "电气与计算机工程（ECE）硕士在读",
-        body: "",
+        body: "机器学习与数据科学方向（MLDS）",
       },
     ],
   },
   now: {
     id: "now",
-    title: "近况",
-    body:
-      "继续做实验、维护项目，也给日常生活写些小工具。",
+    title: "最近在做什么",
+    body: "最近我在做后端故障演练，也给家人写了一个点菜小程序。",
     threads: [
       {
-        id: "llm-inference",
-        title: "LLM 推理与评测",
-        body: "探索 test-time compute、采样策略与评测设计，比较不同设置的表现。",
-      },
-      {
         id: "systems",
-        title: "模型与应用",
-        body: "琢磨服务拆分、异步任务与失败回退，让模型在应用中可靠运行。",
+        title: "故障恢复与幂等性",
+        body: "我在数据库离线期间发送一批消息，故意把其中一条发两次。数据库恢复后，我逐条核对记录，检查有没有漏写或重复写入。",
       },
       {
         id: "home-daily-diet",
         title: "home-daily-diet",
         body:
-          "我给家里做的点菜小程序。家人可以口述做法，检查 AI 整理的草稿后再存进家庭菜谱。",
+          "家人可以在微信里口述一道菜的做法，核对 AI 整理的食谱草稿后，就能存入共享菜谱。",
         link: {
           id: "home-daily-diet-github",
           label: "查看 GitHub",
@@ -250,7 +245,8 @@ export const siteZh = {
   sideProject: {
     id: "starfall-circuit",
     title: "星烬回路",
-    body: "一个六分钟一局的太空肉鸽小游戏，在敌潮中收集强化，撑到最后。",
+    body:
+      "我给这款太空肉鸽加入了超频专精，每局可独立加点三次。冲刺穿过弹幕触发超频后，可以保留射速加成，也可以按 Q 消耗剩余时间，释放星爆清除附近的敌弹。",
     link: {
       id: "starfall-live",
       label: "进入星烬回路",
@@ -260,8 +256,8 @@ export const siteZh = {
   },
   contact: {
     id: "contact",
-    title: "联系我",
-    body: "如果你也在做 LLM 推理与评测、Applied ML 或 Agent 系统，欢迎来信交流。",
+    title: "来聊聊吧",
+    body: "想一起做个项目、聊聊新点子，或是打个招呼，都欢迎给我写信。",
     links: [
       {
         id: "email",

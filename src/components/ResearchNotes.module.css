@@ -1,0 +1,95 @@
+.notes {
+  --note-accent: #ffc076;
+  background: #0b1d2d;
+  color: #d2e5e7;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.experiment,
+.note {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+}
+
+.note, .notes {
+  margin-top: clamp(36px, 4.5vw, 64px);
+  padding-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid rgb(208 233 237 / 24%);
+}
+
+.note { align-items: start; }
+
+.notes h3 {
+  margin: 10px 0 16px;
+  color: #fff8ed;
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 2.6vw, 2rem);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.note h3 {
+  margin-bottom: 0;
+}
+
+.label {
+  color: var(--note-accent);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+
+.finding {
+  margin-top: 10px;
+  color: #afd1d6;
+}
+
+.figure {
+  display: block;
+  color: #c1dce0;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.caption {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.notes .source {
+  margin-top: 12px;
+  color: var(--note-accent);
+}
+
+.figure:hover,
+.notes .source:hover {
+  color: #fff8ed;
+}
+
+.notes a:focus-visible {
+  outline: 2px solid var(--note-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 850px) {
+  .experiment,
+  .note {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .notes h3 {
+    font-size: clamp(1.5rem, 6.5vw, 1.85rem);
+  }
+}

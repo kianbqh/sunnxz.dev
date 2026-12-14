@@ -74,7 +74,7 @@ for (const route of routes) {
     const headerBox = await page.locator(".site-header").boundingBox();
     const actionBox = await page.locator(".hero-actions").boundingBox();
     const firstButton = page.locator(".hero-actions .button").first();
-    const navBoxes = await page.locator(".primary-nav > a:visible").evaluateAll((links) =>
+    const navBoxes = await page.locator(".primary-nav > a:visible, .header-controls > a:visible, .menu-toggle:visible").evaluateAll((links) =>
       links.map((link) => link.getBoundingClientRect()),
     );
 
@@ -83,6 +83,7 @@ for (const route of routes) {
       page.viewportSize()?.height ?? 0,
     );
     await expect(firstButton).toHaveCSS("white-space", "nowrap");
+    expect(navBoxes.length).toBeGreaterThanOrEqual(2);
     expect(new Set(navBoxes.map((box) => Math.round(box.top))).size).toBe(1);
   });
 

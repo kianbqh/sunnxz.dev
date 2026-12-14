@@ -67,6 +67,28 @@ describe("localized content contracts", () => {
     expect(siteEn.journey.entries[0]?.title).toBe(
       "Southwest University, China",
     );
+    expect(siteZh.journey.entries.find(({ id }) => id === "ucsd")?.body).toBe(
+      "机器学习与数据科学方向（MLDS）",
+    );
+    expect(siteEn.journey.entries.find(({ id }) => id === "ucsd")?.body).toBe(
+      "Machine Learning and Data Science Track",
+    );
+  });
+
+  it("labels project disclosures as technical details in both languages", () => {
+    expect(siteZh.ui.contributionLabel).toBe("技术细节");
+    expect(siteEn.ui.contributionLabel).toBe("Technical details");
+  });
+
+  it("presents the same interests in each introduction and page description", () => {
+    for (const [site, interests] of [
+      [siteZh, "对 RSI、后训练和软件系统感兴趣"],
+      [siteEn, "My interests include RSI, post-training, and software systems"],
+    ] as const) {
+      expect(site.hero.lede[0]).toContain("UC San Diego");
+      expect(site.hero.lede[1]).toContain(interests);
+      expect(site.metadata.description).toContain(interests);
+    }
   });
 
   it("keeps project ids and evidence links aligned", () => {

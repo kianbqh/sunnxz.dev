@@ -1,245 +1,121 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { useEffect, useRef } from "react";
 
 import { useMotionPreference } from "@/lib/motion-preference";
 
-gsap.registerPlugin(useGSAP);
+type ParticleFlowVariant = "flagship" | "research";
+type Context = CanvasRenderingContext2D;
+const turn = Math.PI * 2;
+const duration = 4200;
+const frameInterval = 1000 / 30;
 
-type ParticleFlowVariant = "hero" | "flagship" | "research";
+function dot(ctx: Context, x: number, y: number, radius: number) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, turn);
+  ctx.fill();
+}
 
-type Particle = {
-  offset: number;
-  speed: number;
-  sourceY: number;
-  targetY: number;
-  amplitude: number;
-  frequency: number;
-  phase: number;
-  radius: number;
-  alpha: number;
-  warm: boolean;
-};
+function createTraces(ctx: Context, width: number, height: number) {
+  const count = Math.max(14, Math.min(36, Math.round(width / 30)));
+  const traces = Array.from({ length: count }, () => ({
+    offset: Math.random(),
+    speed: 0.04 + Math.random() * 0.06,
+    lane: Math.random() - 0.5,
+    radius: 0.8 + Math.random(),
+  }));
 
-const variantSeed: Record<ParticleFlowVariant, number> = {
-  hero: 3109,
-  flagship: 3109,
-  research: 9059,
-};
-
-type Point = { x: number; y: number };
-
-function createRandom(seed: number) {
-  let value = seed >>> 0;
-
-  return () => {
-    value += 0x6d2b79f5;
-    let mixed = value;
-    mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
-    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  return (time: number, opacity: number) => {
+    ctx.fillStyle = "#b9faff";
+    ctx.strokeStyle = "#5ed3ef";
+    for (const trace of traces) {
+      const t = (trace.offset + time * trace.speed) % 1;
+      const x = width * t;
+      const y = height * (0.52 + trace.lane * (0.8 - 0.64 * t));
+      const alpha = opacity * Math.min(1, t * 8, (1 - t) * 8);
+      ctx.globalAlpha = alpha * 0.38;
+      ctx.beginPath();
+      ctx.moveTo(x - width * 0.025, y + height * trace.lane * 0.016);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      ctx.globalAlpha = alpha * 0.86;
+      dot(ctx, x, y, trace.radius);
+    }
   };
-}
-
-function smoothStep(value: number) {
-  const clamped = Math.min(1, Math.max(0, value));
-  return clamped * clamped * (3 - 2 * clamped);
-}
-
-function createParticles(
-  variant: ParticleFlowVariant,
-  width: number,
-  height: number,
-) {
-  const random = createRandom(variantSeed[variant]);
-  const areaCount = Math.round((width * height) / 20_000);
-  const count = Math.min(variant === "flagship" ? 58 : 46, Math.max(18, areaCount));
-  const targetCenter = variant === "research" ? 0.56 : 0.58;
-
-  return Array.from({ length: count }, (): Particle => {
-    const sourceY = 0.16 + random() * 0.68;
-
-    return {
-      offset: random(),
-      speed: 0.035 + random() * 0.048,
-      sourceY,
-      targetY: targetCenter + (random() - 0.5) * 0.13,
-      amplitude: 0.012 + random() * 0.042,
-      frequency: 7 + random() * 9,
-      phase: random() * Math.PI * 2,
-      radius: 0.65 + random() * 1.45,
-      alpha: 0.22 + random() * 0.48,
-      warm: random() > 0.22,
-    };
-  });
-}
-
-function setPoint(
-  particle: Particle,
-  progress: number,
-  width: number,
-  height: number,
-  point: Point,
-) {
-  const convergence = smoothStep((progress - 0.08) / 0.78);
-  const wave =
-    Math.sin(progress * particle.frequency + particle.phase) *
-    particle.amplitude *
-    (1 - convergence * 0.72);
-  const y =
-    particle.sourceY +
-    (particle.targetY - particle.sourceY) * convergence * 0.84 +
-    wave;
-
-  point.x = (-0.08 + progress * 1.16) * width;
-  point.y = y * height;
 }
 
 export function ParticleFlow({ variant }: { variant: ParticleFlowVariant }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { enabled } = useMotionPreference();
 
-  useGSAP(
-    () => {
-      const canvas = canvasRef.current;
-      const context = canvas?.getContext("2d", { alpha: true });
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !enabled) return;
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
 
-      if (!canvas || !context || !enabled) {
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let start = 0;
+    let lastDraw = 0;
+    let render: (time: number, opacity: number) => void;
+
+    const resize = () => {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      render = createTraces(ctx, width, height);
+    };
+    const resizeObserver = new ResizeObserver(resize);
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      canvas.dataset.motionActive = "false";
+      ctx.clearRect(0, 0, width, height);
+    };
+
+    // One short glimmer per viewport entry. The artwork is static afterwards.
+    const draw = (now: number) => {
+      const elapsed = now - start;
+      if (elapsed >= duration) {
+        stop();
         return;
       }
-
-      let width = 0;
-      let height = 0;
-      let elapsed = 0;
-      let frameAccumulator = 0;
-      let particles: Particle[] = [];
-      let inView = false;
-      let tickerAttached = false;
-      let frameInterval = 1000 / 45;
-      const point: Point = { x: 0, y: 0 };
-      const tail: Point = { x: 0, y: 0 };
-
-      const draw = () => {
-        context.clearRect(0, 0, width, height);
-        context.lineCap = "round";
-
-        particles.forEach((particle) => {
-          const progress = (particle.offset + elapsed * particle.speed) % 1;
-          const trailLength = 0.018 + particle.radius * 0.006;
-
-          if (progress <= trailLength) {
-            return;
-          }
-
-          setPoint(particle, progress, width, height, point);
-          setPoint(
-            particle,
-            progress - trailLength,
-            width,
-            height,
-            tail,
-          );
-          const edgeFade =
-            smoothStep(progress / 0.12) * smoothStep((1 - progress) / 0.16);
-          const alpha = particle.alpha * edgeFade;
-
-          context.beginPath();
-          context.moveTo(tail.x, tail.y);
-          context.lineTo(point.x, point.y);
-          context.lineWidth = Math.max(0.55, particle.radius * 0.62);
-          context.globalAlpha = alpha * (particle.warm ? 0.55 : 0.42);
-          context.strokeStyle = particle.warm ? "#e2a446" : "#f0ece2";
-          context.stroke();
-
-          context.beginPath();
-          context.arc(point.x, point.y, particle.radius, 0, Math.PI * 2);
-          context.globalAlpha = alpha * (particle.warm ? 1 : 0.82);
-          context.fillStyle = particle.warm ? "#efb14f" : "#f0ece2";
-          context.fill();
-        });
-
-        context.globalAlpha = 1;
-      };
-
-      const tick = (_time: number, deltaTime: number) => {
-        const frameTime = Math.min(deltaTime, 50);
-        elapsed += frameTime / 1000;
-        frameAccumulator += frameTime;
-
-        if (frameAccumulator < frameInterval) {
-          return;
-        }
-
-        frameAccumulator %= frameInterval;
-        draw();
-      };
-
-      const syncTicker = () => {
-        const shouldRun = inView && !document.hidden;
-
-        if (shouldRun && !tickerAttached) {
-          gsap.ticker.add(tick);
-          tickerAttached = true;
-        } else if (!shouldRun && tickerAttached) {
-          gsap.ticker.remove(tick);
-          tickerAttached = false;
-          frameAccumulator = 0;
-        }
-      };
-
-      const resize = () => {
-        const compact = canvas.clientWidth <= 767;
-        const pixelRatio = Math.min(
-          window.devicePixelRatio || 1,
-          compact ? 1.25 : 1.5,
-        );
-
-        width = Math.max(1, canvas.clientWidth);
-        height = Math.max(1, canvas.clientHeight);
-        frameInterval = 1000 / (compact ? 30 : 45);
-        canvas.width = Math.round(width * pixelRatio);
-        canvas.height = Math.round(height * pixelRatio);
-        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-        context.lineCap = "round";
-        particles = createParticles(variant, width, height);
-        draw();
-      };
-
-      const resizeObserver = new ResizeObserver(resize);
-      const intersectionObserver = new IntersectionObserver(
-        ([entry]) => {
-          inView = entry.isIntersecting;
-          syncTicker();
-        },
-        { rootMargin: "160px 0px" },
-      );
-      const onVisibilityChange = () => syncTicker();
-      resizeObserver.observe(canvas);
-      intersectionObserver.observe(canvas);
-      document.addEventListener("visibilitychange", onVisibilityChange);
+      if (now - lastDraw >= frameInterval) {
+        lastDraw = now;
+        ctx.clearRect(0, 0, width, height);
+        render(elapsed / 1000, Math.min(1, (duration - elapsed) / 700));
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      stop();
+      if (!entry.isIntersecting || document.hidden) return;
       resize();
-
-      return () => {
-        if (tickerAttached) {
-          gsap.ticker.remove(tick);
-        }
-        resizeObserver.disconnect();
-        intersectionObserver.disconnect();
-        document.removeEventListener("visibilitychange", onVisibilityChange);
-        context.clearRect(0, 0, width, height);
-      };
-    },
-    { dependencies: [variant, enabled], revertOnUpdate: true },
-  );
+      resizeObserver.observe(canvas);
+      canvas.dataset.motionActive = "true";
+      start = performance.now();
+      frame = requestAnimationFrame(draw);
+    });
+    observer.observe(canvas);
+    document.addEventListener("visibilitychange", stop);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", stop);
+      stop();
+    };
+  }, [enabled]);
 
   return (
     <canvas
       ref={canvasRef}
       className="particle-flow"
       data-particle-flow={variant}
-      data-motion-active={enabled}
+      data-motion-active="false"
       aria-hidden="true"
     />
   );

@@ -1,6 +1,6 @@
-import { Studio } from "@/components/Studio";
+import { PortfolioPage } from "@/components/PortfolioPage";
 import { siteZh } from "@/content/site.zh";
 
 export default function ChineseHomePage() {
-  return <Studio content={siteZh} />;
+  return <PortfolioPage content={siteZh} />;
 }

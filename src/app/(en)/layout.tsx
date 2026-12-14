@@ -1,3 +1,4 @@
+import { ThemeScript } from "@/components/ThemeScript";
 import type { Metadata } from "next";
 
 import { CloudflareAnalytics } from "@/components/CloudflareAnalytics";
@@ -13,8 +14,9 @@ export default function EnglishRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <ThemeScript />
         <StructuredData content={siteEn} />
       </head>
       <body>

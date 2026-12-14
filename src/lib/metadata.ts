@@ -30,7 +30,7 @@ export function buildMetadata(content: SiteContent): Metadata {
       description: content.metadata.description,
       images: [
         {
-          url: "/images/og-system.jpg",
+          url: "/images/og-coast.jpg",
           width: 1200,
           height: 630,
           alt: content.metadata.imageAlt,
@@ -43,7 +43,7 @@ export function buildMetadata(content: SiteContent): Metadata {
       description: content.metadata.description,
       images: [
         {
-          url: "/images/og-system.jpg",
+          url: "/images/og-coast.jpg",
           alt: content.metadata.imageAlt,
         },
       ],
@@ -56,20 +56,9 @@ export function buildMetadata(content: SiteContent): Metadata {
 }
 
 export function buildStructuredData(content: SiteContent) {
-  const knowsAbout =
-    content.locale === "zh"
-      ? [
-          "LLM 推理与评测",
-          "科学机器学习",
-          "生成模型",
-          "AI 系统工程",
-        ]
-      : [
-          "LLM inference and evaluation",
-          "Scientific machine learning",
-          "Generative models",
-          "AI systems engineering",
-        ];
+  const knowsAbout = content.locale === "zh"
+    ? ["人工智能", "机器学习", "软件工程"]
+    : ["Artificial intelligence", "Machine learning", "Software engineering"];
 
   return {
     "@context": "https://schema.org",
@@ -86,8 +75,8 @@ export function buildStructuredData(content: SiteContent) {
         "@id": `${content.canonical}#person`,
         name: content.identity.name,
         url: content.canonical,
+        description: content.hero.lede.join(""),
         affiliation: { "@type": "CollegeOrUniversity", name: "University of California San Diego" },
-        description: content.hero.lede,
         email: "mailto:kianbqh@gmail.com",
         sameAs: ["https://github.com/kianbqh"],
         knowsAbout,

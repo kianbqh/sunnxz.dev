@@ -51,6 +51,14 @@ const zh = await readPagePayload("index.html", [
 ]);
 const en = await readPagePayload("en/index.html", ["en/index.txt"]);
 const notFound = await readPagePayload("404.html");
+for (const path of ["index.html", "en/index.html", "classic/index.html", "en/classic/index.html"]) {
+  const html = await read(path);
+  assert(!/data-motion-toggle|暂停动效|pause motion/i.test(html), path + " still offers a motion toggle");
+  assert(
+    !/LLM 推理与评测|大模型的?推理与评测|LLM inference and evaluation|llm-inference|test-time compute/iu.test(html),
+    path + " describes an old research focus as current",
+  );
+}
 const zhPayload = zh.payload;
 const enPayload = en.payload;
 const routePayload = `${zh.contentPayload}\n${en.contentPayload}`;
@@ -149,12 +157,20 @@ for (const expected of [
   "_headers",
   "robots.txt",
   "sitemap.xml",
-  "images/hero-system-desktop.webp",
-  "images/hero-system-mobile.webp",
-  "images/research-system.webp",
+  "images/coast-day.webp",
+  "images/coast-day-mobile.webp",
+  "images/coast-night.webp",
+  "images/coast-night-mobile.webp",
+  "images/pier-sunset.webp",
+  "images/jet-pt.webp",
+  "images/psdiffusion.webp",
+  "images/ddpm-offset.png",
   "images/starfall-circuit.webp",
   "images/starfall-gameplay.webp",
-  "images/og-system.jpg",
+  "images/og-coast.jpg",
+  "images/hero-system-mobile.webp",
+  "images/hero-system-desktop.webp",
+  "images/trefoil.webp",
   "images/nutriflow-segmentation.webp",
   "images/nutriflow-mobile.webp",
   "404.html",
@@ -174,6 +190,14 @@ const textFiles = exportFiles.filter(
 const exportText = (
   await Promise.all(textFiles.map((file) => read(file)))
 ).join("\n");
+// CSS Modules can rename the browser's "root" snapshot in production builds.
+for (const layer of ["old", "new"]) {
+  const selector = `::view-transition-${layer}`;
+  assert(
+    exportText.includes(`${selector}(*)`) || exportText.includes(`${selector}(root)`),
+    `Theme transition no longer targets the ${layer} page snapshot`,
+  );
+}
 assert(
   !exportText.includes("Qihan_Bao_经历事实库") &&
     !localPathPattern.test(exportText),

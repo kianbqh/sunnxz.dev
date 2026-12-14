@@ -1,6 +1,6 @@
-import { Studio } from "@/components/Studio";
+import { PortfolioPage } from "@/components/PortfolioPage";
 import { siteEn } from "@/content/site.en";
 
 export default function EnglishHomePage() {
-  return <Studio content={siteEn} />;
+  return <PortfolioPage content={siteEn} />;
 }

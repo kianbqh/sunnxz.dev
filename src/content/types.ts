@@ -76,9 +76,8 @@ export type SiteContent = {
     sideProjectLabel: string;
   };
   hero: {
-    headline: string;
-    lede: string;
-    principle: string;
+    greeting: string;
+    lede: string[];
     primaryCta: { label: string; href: "#work" };
     secondaryCta: { label: string; href: "#contact" };
   };
@@ -113,7 +112,7 @@ export type SiteContent = {
     title: string;
     body: string;
     threads: Array<{
-      id: "llm-inference" | "systems" | "home-daily-diet";
+      id: "systems" | "home-daily-diet";
       title: string;
       body: string;
       link?: ExternalLink;
